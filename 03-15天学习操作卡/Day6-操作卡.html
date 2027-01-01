@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 操作卡 · 接口测试②：用例与断言</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 6 · 操作卡（接口测试②：用例与断言）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2027-01-01 · 点击勾选，进度自动保存在本机</div>
+
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">把功能测试的方法迁移到接口上，对 <b>POST /login</b> 和 <b>POST /system/user/add</b> 各写 6–8 条接口用例、配 Tests 断言并执行</div>
+<div class="d">验收：12+ 条接口用例可执行、有断言，接口侧发现的异常补进缺陷表。本卡对应原 15 天计划「接口测试②」，因前面进度提前，紧接 Day 5 继续。</div>
+</div>
+
+<div class="prog">
+<div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div>
+</div>
+
+<!-- 上午 -->
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 接口用例的 6 个维度 + 断言写法</span><span class="ptime">约 1.5 小时</span></div>
+<div class="pgoal">功能测试测「页面输入→界面结果」，接口测试测「请求参数→响应体」，方法一样（等价类/边界值/判定表/场景法），只是观测点从界面换成 HTTP 响应。</div>
+
+<h3>1. 接口用例的 6 个设计维度</h3>
+<table>
+<tr><th>维度</th><th>怎么造数据</th><th>若依里的例子</th></tr>
+<tr><td>① 正常入参</td><td>合法有效值</td><td>admin/admin123 登录成功 → <code>code=0</code></td></tr>
+<tr><td>② 必填缺失</td><td>删掉某必填字段</td><td>loginName 不传 → <code>登录账号不能为空</code>（@NotBlank）</td></tr>
+<tr><td>③ 类型 / 长度 / 格式</td><td>超长、非法格式</td><td>email=<code>abc</code> → <code>邮箱格式不正确</code>；loginName 31 字符 → <code>不能超过30个字符</code></td></tr>
+<tr><td>④ 唯一性 / 业务规则</td><td>撞已有数据</td><td>loginName=<code>admin</code> → <code>新增用户'admin'失败，登录账号已存在</code></td></tr>
+<tr><td>⑤ 未登录 / 越权</td><td>清 Cookie / 换低权限账号</td><td>未登录调 /list → 跳登录；无 <code>system:user:add</code> → <code>没有权限</code></td></tr>
+<tr><td>⑥ 状态码 / 方法错</td><td>错误 HTTP 方法、不存在路径</td><td>GET /system/user/add → 405；/no/such/url → 404</td></tr>
+</table>
+
+<h3>2. 接口用例 8 个标准字段（比功能用例多了「请求」）</h3>
+<div class="note">编号 · 接口名称 · 用例标题 · 前置条件 · <span class="term">请求方法与URL</span> · <span class="term">请求参数(Header/Body)</span> · <span class="term">预期响应(HTTP状态码 + code + msg)</span> · 实际结果/执行结果<br>
+<b>关键：</b>接口用例的「预期」要同时写 <b>HTTP 状态码</b>和<b>响应体 code/msg</b>——只写「成功/失败」不合格。</div>
+
+<h3>3. Tests 断言模板（贴进每个请求的 Tests 标签）</h3>
+<pre>// 通用：HTTP 200 + 业务码判定
+pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+var json = pm.response.json();
+pm.test("code 为 0（业务成功）", function () { pm.expect(json.code).to.eql(0); });
+pm.test("msg 含关键字", function () { pm.expect(json.msg).to.include("已存在"); });
+pm.test("响应耗时 &lt; 2s", function () { pm.expect(pm.response.responseTime).to.be.below(2000); });</pre>
+
+<div class="tip"><b>今天最值钱的一个坑（务必看）：</b>不分离版若依「未登录 / 越权」返回 <b>JSON 还是 HTML，取决于请求头</b>。<code>ServletUtils.isAjaxRequest()</code> 检查 <code>Accept: application/json</code> 或 <code>X-Requested-With: XMLHttpRequest</code>：<br>
+• <b>带这两个头之一</b> → <code>GlobalExceptionHandler</code> 返回 JSON <code>{"code":500,"msg":"没有权限访问..."}</code>，断言可判；<br>
+• <b>不带</b> → 返回登录页重定向 / <code>error/unauth</code> HTML 页面，<code>pm.response.json()</code> 直接报错。<br>
+所以测鉴权类接口用例时，<b>先在 Collection 或请求头统一加上 <code>X-Requested-With: XMLHttpRequest</code></b>。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>能列出 6 个接口用例维度，各举一个若依例子</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>知道接口用例预期要同时写 HTTP 状态码 + 响应体 code/msg</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.3</span>给请求加上 X-Requested-With: XMLHttpRequest，理解 JSON vs HTML 分支</span></label></li>
+</ul>
+</div>
+
+<!-- 下午 -->
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 编写并执行 14 条接口用例</span><span class="ptime">约 2 小时</span></div>
+<div class="pgoal">编号 <code>TC-API-xxx</code>，与功能用例 <code>TC-模块-xxx</code>、冒烟 <code>TC-SMOKE-xxx</code> 独立不冲突。预期全部依据已核对的若依源码，异常入参如实记录实际返回。</div>
+
+<h3>A. 登录接口 POST /login（7 条，验证码先临时关掉）</h3>
+<table>
+<tr><th>用例号</th><th>场景</th><th>请求参数</th><th>预期响应（依据源码）</th></tr>
+<tr><td>TC-API-001</td><td>正常登录</td><td>admin / admin123</td><td>200, <code>code=0</code> + Set-Cookie JSESSIONID</td></tr>
+<tr><td>TC-API-002</td><td>账号为空</td><td>username="" / admin123</td><td>200, <code>code=500</code>, <code>用户不存在/密码错误</code></td></tr>
+<tr><td>TC-API-003</td><td>密码为空</td><td>admin / password=""</td><td>200, <code>code=500</code>, <code>用户不存在/密码错误</code></td></tr>
+<tr><td>TC-API-004</td><td>密码错误</td><td>admin / wrong123456</td><td>200, <code>code=500</code>, <code>用户不存在/密码错误</code>（连错 5 次会锁，放最后）</td></tr>
+<tr><td>TC-API-005</td><td>账号不存在</td><td>no_such_user / admin123</td><td>200, <code>code=500</code>, <code>用户不存在/密码错误</code></td></tr>
+<tr><td>TC-API-006</td><td>停用账号</td><td>已停用的测试账号 + 任意密码</td><td>200, <code>code=500</code>, <code>用户已封禁，请联系管理员</code></td></tr>
+<tr><td>TC-API-007</td><td>验证码错误（还原 captcha 后测）</td><td>带错误 validateCode</td><td>登录失败，提示验证码错误（CaptchaValidateFilter 拦截）</td></tr>
+</table>
+
+<h3>B. 新增用户接口 POST /system/user/add（7 条，需带登录 Cookie）</h3>
+<table>
+<tr><th>用例号</th><th>场景</th><th>请求参数</th><th>预期响应（依据源码）</th></tr>
+<tr><td>TC-API-008</td><td>正常新增</td><td>全新合法 loginName/userName/password 等</td><td>200, <code>code=0</code>, <code>操作成功</code></td></tr>
+<tr><td>TC-API-009</td><td>登录名为空</td><td>不传 loginName</td><td>200, <code>code=500</code>, <code>登录账号不能为空</code>（@NotBlank）</td></tr>
+<tr><td>TC-API-010</td><td>登录名重复</td><td>loginName=admin</td><td>200, <code>code=500</code>, <code>新增用户'admin'失败，登录账号已存在</code></td></tr>
+<tr><td>TC-API-011</td><td>手机号重复</td><td>用已有用户的 phonenumber</td><td>200, <code>code=500</code>, <code>手机号码已存在</code></td></tr>
+<tr><td>TC-API-012</td><td>邮箱格式错</td><td>email=abc</td><td>200, <code>code=500</code>, <code>邮箱格式不正确</code>（@Email）</td></tr>
+<tr><td>TC-API-013</td><td>登录名超长</td><td>31 个字符</td><td>200, <code>code=500</code>, <code>登录账号长度不能超过30个字符</code>（@Size）</td></tr>
+<tr><td>TC-API-014</td><td>未登录调用</td><td>清 Cookie + 带 X-Requested-With</td><td>被拦截跳登录（非业务成功，不返回 code=0）</td></tr>
+</table>
+<div class="tip"><b>两个执行注意：</b>① ④ 密码错误连错 5 次会锁 admin 10 分钟，放最后或用测试账号；② TC-API-009/012/013 若预期与实际不符，先查是不是缺了必填字段导致别的校验先命中（判定表「优先级」在接口上同样成立），别急着判缺陷。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>TC-API-001~007 登录接口 7 条全部执行、填实际响应、配断言</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>TC-API-008~014 新增用户 7 条全部执行、填实际响应、配断言</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.3</span>异常入参逐条记录「HTTP 状态码 + code + msg」，不写模糊的「失败」</span></label></li>
+</ul>
+</div>
+
+<!-- 晚上 -->
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 并入用例集 + 接口缺陷同步 + 口径输出</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">让接口用例成为交付包的一部分，与功能用例、缺陷表形成统一追溯。</div>
+<pre>① 把 TC-API-001~014 追加进《测试用例集》新 sheet「接口用例」或接续编号，
+   字段补齐 8 项，实际结果照 Postman 返回值如实填；
+② 若某条「预期 ≠ 实际」且稳定复现 → 按源码核查后，真缺陷补进《缺陷跟踪表》，
+   预期写错的修正预期（延续 Day3 立的红线，不把设计当缺陷）；
+③ 把 captchaEnabled 改回 true，确认页面验证码恢复正常；
+④ 脱稿 30 秒讲：「接口用例怎么设计、为什么预期要写 code、未登录返回 JSON 还是 HTML 取决于什么」。</pre>
+<div class="acc"><b>面试一句话：</b>「接口用例我把功能测试的四法迁过来，覆盖正常、必填缺失、类型长度格式、唯一性、未登录越权、状态码六类；预期同时断言 HTTP 200 和响应体 code=0，因为若依 HTTP 常为 200、业务成败看 code；鉴权类请求要带 X-Requested-With 才返回可断言的 JSON。」</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>14 条接口用例并入交付包，实际结果如实填写</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>接口侧异常按「真缺陷 / 预期写错」核查后同步缺陷表（如有）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.3</span>captchaEnabled 还原 true，页面验证码正常</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.4</span>脱稿讲接口用例设计 + 断言口径（已录音）</span></label></li>
+</ul>
+</div>
+
+<!-- 收工自检 -->
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 6 收工自检（全勾进 Day 7）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">12+ 条接口用例可执行、有断言，实际响应逐条记录</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">能讲清接口用例 6 维度 + 预期写 code 的原因 + JSON/HTML 分支</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">接口用例与缺陷已并入交付包，环境已还原</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程未投简历、未约面</span></label></li>
+</ul>
+</div>
+
+<div class="foot">本卡接口预期全部核对自本地若依 v4.8.4 源码：<code>SysLoginController.ajaxLogin</code>、<code>SysUserController.addSave</code>、<code>SysUser.java</code>（@NotBlank/@Size/@Email）、<code>GlobalExceptionHandler</code>（handleAuthorizationException/handleBindException）、<code>ServletUtils.isAjaxRequest</code>、<code>AjaxResult.Type</code>（SUCCESS=0/WARN=301/ERROR=500）、<code>messages.properties</code>、<code>CaptchaValidateFilter</code>。配套：<code>Day5-操作卡.html</code>、<code>若依管理系统-测试用例集.xlsx</code>、<code>若依管理系统-缺陷跟踪表.xlsx</code>。明天 Day 7 进入「MySQL 数据核对与造数」。</div>
+</div>
+
+<script>
+(function(){
+  var KEY='day6_checklist_api_cases_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

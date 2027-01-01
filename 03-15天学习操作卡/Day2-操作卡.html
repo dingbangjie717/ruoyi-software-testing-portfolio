@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 操作卡 · 测试基础概念与流程</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.sublist{margin:4px 0 4px 38px}
+.sublist .chk-item{font-size:13.5px;padding:4px 8px}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.acc .chk-item{background:transparent}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13.2px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 2 · 操作卡（测试基础概念与流程）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2026-12-30 · 点击勾选，进度自动保存在本机</div>
+
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">把面试必问的基础概念<b>讲得清、不混淆</b>：测试流程、缺陷生命周期、黑盒白盒区别</div>
+<div class="d">判据：<b>不看资料</b>，各用 30 秒复述 ① 测试生命周期 ② 缺陷生命周期 ③ 黑盒 vs 白盒。今天是理解 + 口头输出日，不装新工具、不投简历、不约面。所有概念都用你 Day 1 的<b>若依登录 / 逻辑删除</b>来落地。</div>
+</div>
+
+<div class="prog">
+<div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div>
+</div>
+
+<!-- 上午 -->
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 测试是什么 + 生命周期</span><span class="ptime">约 2 小时</span></div>
+<div class="pgoal">先把最容易被问歪的两个基础问题（定义与目的）掰正，再把 7 个阶段按顺序背成一条链。</div>
+
+<h3>1. 定义与目的（背这句就够）</h3>
+<div class="note">
+<b>定义：</b>在规定条件下对软件进行操作，<b>发现缺陷、评估质量</b>，并验证其是否满足规定需求。<br>
+<b>目的：</b>不是「证明程序没问题」，而是<b>尽可能找出缺陷、降低上线风险</b>。面试问「测试的目的是什么」，答「发现缺陷、保证质量」，别答「验证功能正确」就停住。
+</div>
+
+<h3>2. 七条基本原则（挑 4 条能脱口而出即可）</h3>
+<table>
+<tr><th>原则</th><th>一句话</th><th>若依例子</th></tr>
+<tr><td>测试显示缺陷存在</td><td>能证明有 bug，不能证明没 bug</td><td>登录跑通 10 条，不代表第 11 条输入不会崩</td></tr>
+<tr><td>穷尽测试不可能</td><td>输入组合无限，只能取代表性数据</td><td>密码不可能试遍所有字符，用等价类/边界值选</td></tr>
+<tr><td>尽早介入</td><td>需求评审阶段就介入，越早越省</td><td>看需求时发现「停用提示语没定义」，比上线后改省钱</td></tr>
+<tr><td>缺陷集群性</td><td>二八定律，bug 扎堆在少数模块</td><td>用户/角色管理反复出问题，就重点回扫这块</td></tr>
+<tr><td>杀虫剂悖论</td><td>同一套用例反复跑会漏检，要更新</td><td>回归时补新数据，别只重复老账号</td></tr>
+<tr><td>依赖测试背景</td><td>不同系统重点不同</td><td>后台管理系统重权限/数据，不重高并发</td></tr>
+<tr><td>无错 ≠ 可用</td><td>没 bug 但不符合需求也是失败</td><td>页面全正常，但停用账号还能登录 = 失败</td></tr>
+</table>
+
+<h3>3. 测试生命周期（7 阶段，重点背这条链）</h3>
+<div class="okbar">需求评审 → 测试计划 → 用例设计 → 测试执行 → 缺陷管理 → 回归测试 → 测试报告</div>
+<table>
+<tr><th>阶段</th><th>做什么</th><th>产出物</th></tr>
+<tr><td>需求评审</td><td>读需求、找歧义与遗漏，提疑问</td><td>需求疑问清单</td></tr>
+<tr><td>测试计划</td><td>定范围、环境、人力、通过标准、风险</td><td>测试计划</td></tr>
+<tr><td>用例设计</td><td>用等价类/边界值等写可执行步骤与预期</td><td><b>测试用例集</b>（主件）</td></tr>
+<tr><td>测试执行</td><td>照用例跑，填实际结果与 Pass/Fail</td><td>执行记录</td></tr>
+<tr><td>缺陷管理</td><td>对 Fail 提单、跟踪修复状态</td><td><b>缺陷跟踪表</b></td></tr>
+<tr><td>回归测试</td><td>修复后重跑失败用例 + 相关模块，防引入新 bug</td><td>回归结果</td></tr>
+<tr><td>测试报告</td><td>统计执行率/通过率/缺陷分布，给上线结论</td><td><b>测试报告</b></td></tr>
+</table>
+<div class="tip"><b>和你交付包的对应：</b>上面加粗的三件 = 你 15 天要交的<b>三件套</b>（用例集 / 缺陷跟踪表 / 测试报告）。面试被问「你做过哪些交付物」，就是这三个词。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>能合上书说出「测试定义 + 目的」，并明确目的不是「证明无缺陷」</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>从 7 条原则里挑 4 条，每条能配一个若依例子</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.3</span>不看上面，把 7 阶段顺序默写一遍，并说出每阶段产出物</span></label></li>
+</ul>
+</div>
+
+<!-- 下午 -->
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 方法分类 + 缺陷生命周期与级别</span><span class="ptime">约 2.5 小时</span></div>
+<div class="pgoal">这两组是面试最高频的「区别题」，用对比表记，别混着背。</div>
+
+<h3>4. 黑盒 / 白盒 / 灰盒</h3>
+<table>
+<tr><th>方法</th><th>看不看代码</th><th>依据</th><th>典型层次 / 例子</th></tr>
+<tr><td class="term">黑盒</td><td>不看内部代码</td><td>需求规格，只看输入→输出</td><td>功能测试：填账号密码点登录，看是否成功</td></tr>
+<tr><td class="term">白盒</td><td>看内部代码</td><td>代码逻辑、逻辑覆盖（语句/分支/路径）</td><td>单元测试：覆盖 if/else 各分支</td></tr>
+<tr><td class="term">灰盒</td><td>了解部分结构</td><td>接口/数据结构 + 外部表现</td><td>接口测试：知道请求参数与返回码，但不看实现</td></tr>
+</table>
+
+<h3>5. 功能 / 接口 / 性能</h3>
+<table>
+<tr><th>类型</th><th>测什么</th><th>若依例子</th><th>常用工具</th></tr>
+<tr><td class="term">功能</td><td>功能是否符合需求（多为黑盒）</td><td>用户增删改查、登录提示语</td><td>手工 / 禅道用例</td></tr>
+<tr><td class="term">接口</td><td>请求参数、返回码、数据结构、异常校验</td><td>调 <code>/login</code> 传错密码看返回码</td><td>Postman</td></tr>
+<tr><td class="term">性能</td><td>并发、响应时间、吞吐量、稳定性</td><td>100 人同时登录，看响应是否超时</td><td>JMeter</td></tr>
+</table>
+<div class="note"><b>别混：</b>「黑盒/白盒」是按<b>是否看代码</b>分；「功能/接口/性能」是按<b>测试内容与目标</b>分。两组维度不同，功能测试通常属于黑盒，接口测试常是灰盒 —— 面试这么答最清楚。</div>
+
+<h3>6. 缺陷生命周期（状态流转，背这条链）</h3>
+<div class="okbar">新建 → 确认/分配 → 修复 → 复测(验证) → 关闭</div>
+<table>
+<tr><th>状态</th><th>含义</th></tr>
+<tr><td>新建 New</td><td>测试发现并提单</td></tr>
+<tr><td>确认/分配 Assigned</td><td>负责人确认是真缺陷，指派开发</td></tr>
+<tr><td class="hi">拒绝 Rejected</td><td><b>非缺陷 / 设计如此 / 无法复现</b> → 直接关闭</td></tr>
+<tr><td>修复 Fixed</td><td>开发改完，待测试验证</td></tr>
+<tr><td>复测 Verified/Retest</td><td>测试重跑，通过则关闭，没过则<b>重开 Reopened</b> 打回</td></tr>
+<tr><td>关闭 Closed</td><td>验证通过，流程结束</td></tr>
+<tr><td>延期 Deferred</td><td>暂不修（下版本/成本考量），挂起</td></tr>
+</table>
+<div class="tip"><b>串起你 Day 1 那两条：</b>「删除后数据库还在」被判为<b>逻辑删除设计</b>，在缺陷表里的正确状态就是 <b>已拒绝(非缺陷)</b> —— 这正是生命周期里 <code>Rejected</code> 分支的真实案例，面试能讲出来很加分。</div>
+
+<h3>7. 严重级别 vs 优先级（高频区别题）</h3>
+<table>
+<tr><th>严重级别 Severity（技术影响）</th><th>优先级 Priority（修复顺序）</th></tr>
+<tr><td>致命：崩溃 / 数据丢失 / 核心不可用</td><td>P0：立即修，阻断上线</td></tr>
+<tr><td>严重：主要功能错误</td><td>P1：高，本版本必须修</td></tr>
+<tr><td>一般：次要功能或体验问题</td><td>P2：中，排期修</td></tr>
+<tr><td>建议：优化类，不影响使用</td><td>P3：低，有空再修</td></tr>
+</table>
+<div class="note"><b>一句话区别：</b>严重度看「技术上坏得多狠」，优先级看「业务上多急、先修谁」。两者不总一致 —— 比如极罕见环境才触发的崩溃（严重度高、优先级可低），或大客户反馈的小体验问题（严重度低、优先级可高）。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>能用一句话说清黑盒 vs 白盒，并说明「是否看代码」是分界</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>能分别举一个若依的功能 / 接口 / 性能测试例子，且说出各用什么工具</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.3</span>不看资料复述缺陷生命周期主链 + Rejected / Reopened 两个分支</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.4</span>能讲清严重级别与优先级的区别，并各举一个「不一致」的例子</span></label></li>
+</ul>
+<div class="tip"><b>易混辨析：</b><br>
+<b>① Bug ≠ 缺陷单被拒绝</b>：提了单不等于真 bug，核对后是设计预期就 <code>Rejected</code>（你的逻辑删除就是）。<br>
+<b>② 回归测试 ≠ 重复执行</b>：回归是「改动后验证没修坏别处」，不是把老用例原样再点一遍。<br>
+<b>③ 通过率怎么算</b>：通过条数 ÷ 已执行条数（不含未执行/阻塞）；执行率 = 已执行 ÷ 总用例数。</div>
+</div>
+
+<!-- 晚上 -->
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 用「若依登录」口头走一遍完整流程 + 录音</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">把上午下午的死概念，用你最熟的登录功能串成一段 2 分钟自述。手机录音回放，卡壳的地方就是明天要补的。</div>
+<div class="note"><b>自述提纲（照 7 阶段讲，每步 1–2 句）：</b><br>
+<b>① 需求：</b>登录页输对账号密码+验证码→跳首页；错密码→提示「用户名或密码错误」；停用账号→提示「用户已封禁，请联系管理员」。<br>
+<b>② 计划：</b>范围只测登录页，环境 <code>http://localhost</code> + 若依 v4.8.4，通过标准=主流程与提示语全对。<br>
+<b>③ 用例设计：</b>用等价类/边界值列 6–8 条（正确、密码空、密码错、账号停用、验证码错、超长输入……）。<br>
+<b>④ 执行：</b>逐条跑，记实际结果与 Pass/Fail。<br>
+<b>⑤ 缺陷：</b>有 Fail 就提单；顺带可提「Day 1 误把逻辑删除当 bug，核对源码后判非缺陷拒绝」。<br>
+<b>⑥ 回归：</b>若有修复，重跑失败用例并回扫登录相关功能。<br>
+<b>⑦ 报告：</b>执行 8 条、通过 X、失败 Y、通过率 Z%，结论「是否可进入下一模块」。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>对着若依登录页，按上面 7 步<b>脱稿</b>口述一遍（可看提纲关键词，别逐字念）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>手机录 2 分钟音频，回放听：有没有卡壳、有没有把「目的/黑盒白盒/严重度优先级」说混</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.3</span>把录音里卡住的 1–2 个点记到便签，明天用例设计日顺带巩固</span></label></li>
+</ul>
+</div>
+
+<!-- 收工自检 -->
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 2 收工自检（三条各 30 秒，全过才进 Day 3）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><b>测试流程：</b>不看资料说出 7 阶段顺序 + 三件套交付物</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><b>缺陷生命周期：</b>说出主链 5 态 + Rejected / Reopened，能解释你那两条为何是 Rejected</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><b>黑盒 vs 白盒：</b>说清分界是「是否看代码」，并区分功能/接口/性能</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">已完成 2 分钟登录流程自述录音并回放</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程未投简历、未约面</span></label></li>
+</ul>
+</div>
+
+<div class="foot">Day 2 是概念日，不产出新文件；所有例子沿用你 Day 1 的不分离版若依 RuoYi v4.8.4 实测。明天 Day 3 进入用例设计①（等价类 + 边界值），会直接用今天背的「用例设计」阶段产出 15+ 条登录用例。配套：<code>software-testing-15day-plan.html</code> / <code>Day1-操作卡.html</code>。</div>
+</div>
+
+<script>
+(function(){
+  var KEY='day2_checklist_concepts_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

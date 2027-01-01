@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 11 操作卡 · 简历素材对齐（不投递）</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.redline{background:rgba(232,139,139,.07);border:1px solid rgba(232,139,139,.32);border-left:3px solid var(--red);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.redline b{color:var(--red)}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 11 · 操作卡（简历素材对齐（不投递））</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2027-01-03 · 点击勾选，进度自动保存在本机</div>
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">把练习作品转成简历上<b>「经得起追问」的一段素材</b>，按真实掌握度分层技能——<b>今天只备素材、不投递、不碰真实锚点</b></div>
+<div class="d">验收：一段可进简历的「个人练习项目」文字 + 更新后的技能分层清单，零虚构。对应原 15 天计划 Day13。</div>
+</div>
+<div class="prog"><div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div></div>
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 起草「个人练习项目」条目</span><span class="ptime">约 1.5 小时</span></div>
+<div class="pgoal">项目经验如实写成「个人练习 / 自建项目」，绝不包装成公司真实测试经历。</div>
+<h3>可直接用的条目草稿（零虚构，依据交付包真实产出）</h3>
+<div class="note"><b>个人练习项目 · 若依管理系统功能与接口测试</b>（自建环境 / 模拟数据 / 学习项目）<br>
+· 以本地自建 RuoYi v4.8.4 为被测系统，按测试计划完成登录认证、用户/角色/菜单/字典等 11 模块功能测试；<br>
+· 运用等价类、边界值、判定表、场景法设计并执行<b>功能用例 61 条</b>（通过率 98.4%），另设计 <b>Postman 接口用例 14 条</b>；<br>
+· 用 MySQL SQL 核对界面与落库数据（新增/逻辑删除/授权关联），提报并核查缺陷，撰写测试报告；<br>
+· 交付物：测试计划、用例集、缺陷跟踪表、测试报告（可演示）。</div>
+         <div class="redline"><b>红线：</b>不写公司名、不写「参与真实项目」、不写没练过的自动化/性能框架、不带回已作废的「两年 Java / 中赞 / 悟空量化数字」。每条都能打开交付包佐证。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>写出一段「个人练习项目」条目，明确标注自建/模拟/学习</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>条目中每个数字（61/14/98.4%/11 模块）都能在交付包找到依据</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 技能栏按真实掌握度分层</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">「能演示的上调、没练过的仍标在学」，技能栏不给自己挖坑。</div>
+<h3>技能分层（按真实水平）</h3>
+<table><tr><th>层次</th><th>内容</th><th>依据</th></tr>
+<tr><td>能动手演示</td><td>黑盒用例设计（等价类/边界值/判定表/场景法）、功能测试、缺陷管理、Postman 接口测试、MySQL 数据核对、测试报告撰写</td><td>均已在若依练习中实际产出</td></tr>
+<tr><td>了解 / 在学</td><td>禅道基础使用（如未实操则标「了解」）、白盒/单元测试概念、性能测试概念</td><td>概念或少量接触，不写熟练</td></tr>
+<tr><td>没练过（不写）</td><td>Selenium/自动化框架、JMeter 压测、CI/CD 持续集成</td><td>未做过，绝不写进简历</td></tr></table>
+         <div class="tip"><b>注意工具口径：</b>测试中实际用的是本地若依 + Postman + MySQL + Excel/缺陷表；禅道若未真正安装实操，就标「了解」或干脆不写，别为了凑 JD 关键词写没用过的工具。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>技能分「能演示 / 了解在学 / 不写」三层，无没练过的工具</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>每项「能演示」技能都能对应到交付包里的具体产出</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 逐句自检 + 追问演练</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">用面试官视角逐句拷问，答不实就降级措辞。</div>
+<h3>自检三问（对每一句）</h3>
+<pre>① 「打开给我看」→ 能不能立刻翻到对应文件/用例/缺陷？
+② 「这个缺陷怎么发现的」→ 能不能讲清前置、步骤、预期与实际、源码依据？
+③ 「这数字怎么来的」→ 61 / 14 / 98.4% 能不能当场算给他看？
+答不出 → 把措辞降级（如「了解」代替「熟练」、「参与」改为「个人练习」）。</pre>
+         <div class="note">本步只准备素材；<b>是否重出一版「软件测试」专用简历，等你确认后再定</b>。真实锚点不变：河南工业大学计算机本科 2019.09–2023.06、悟空出行企微客服 2025.07–2026.03（8 个月）、毕业过渡自学 Java。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>逐句自检完成，答不实的措辞已降级</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>真实锚点未被改动，零虚构、零隐私泄露</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 11 收工自检（全勾进下一天）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">一段可进简历的「个人练习项目」文字成文、可演示</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">技能分层清单按真实掌握度写好、无没练过的工具</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">逐句自检通过、零虚构、真实锚点未动</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">今天只备素材、未投递、未约面</span></label></li>
+</ul>
+</div>
+<div class="foot">真实锚点见 USER.md 与工作日志；交付包数字见 <code>若依管理系统-测试报告.html</code>。本日仅备素材，不重出简历、不投递。下一天进入「测试岗面试口径准备①：专业题」。</div>
+</div>
+<script>
+(function(){
+  var KEY='day11_checklist_resume_material_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body></html>

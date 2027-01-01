@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 操作卡 · 不分离版若依 RuoYi v4.8.4</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.sublist{margin:4px 0 4px 38px}
+.sublist .chk-item{font-size:13.5px;padding:4px 8px}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.acc .chk-item{background:transparent}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+pre .c{color:var(--muted)}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 1 · 操作卡（不分离版若依 RuoYi v4.8.4）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2026-12-29 · 点击勾选，进度自动保存在本机</div>
+
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">把<b>不分离版若依 RuoYi v4.8.4</b> 跑起来：确认 MySQL 8 → 导库 → 改数据库密码 → 启动 RuoYiApplication → 登录成功</div>
+<div class="d">判据：浏览器打开 <code>http://localhost</code> 能登录、用 <code>admin / admin123</code> 进去、能点用户管理增删改查、DBeaver 能查到对应库表。看视频、收藏资料不算。全程不投简历、不约面。<br><b>注意：这个版本前端内嵌在后端、用 Ehcache 缓存，不需要 Redis、不需要 Node/npm、不需要单独前端。</b></div>
+</div>
+
+<div class="prog">
+<div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div>
+</div>
+
+<!-- 上午 -->
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 确认前置 + 导库 + 改数据库密码</span><span class="ptime">约 30–40 分钟</span></div>
+<div class="pgoal">不分离版若依只依赖 <b>MySQL 8 + JDK 17+ + Maven</b>（缓存用 Ehcache，<b>不用 Redis、不用 Node/npm</b>）。源码已下到 <code>C:\Project\RuoYi-master</code>，SQL 已备好，这一上午把库导进去、密码改对。</div>
+<div class="okbar">✓ MySQL 8 已安装 · ✓ JDK 21 已装 · ✓ RuoYi-master 源码已下载 · ✓ SQL 已补齐（跳过重复步骤，从 1.3 做）</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>确认 MySQL 8 服务在运行、记好 root 密码；确认 <code>java -version</code> 出 21、<code>mvn -v</code> 能出版本（缺 Maven 就装一个，官网默认下一步）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>确认 <code>C:\Project\RuoYi-master\sql\</code> 下 <code>ry_20261117.sql</code> 和 <code>quartz.sql</code> <b>不是 0 字节</b>（右键看大小，几十 KB 以上才算补齐）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.3</span><b>导库</b>：用 DBeaver / Navicat / MySQL 命令行建库 <code>ruoyi</code>（字符集 utf8mb4），依次导入 <code>ry_20261117.sql</code> 和 <code>quartz.sql</code></span></label>
+<pre>mysql -u root -p
+CREATE DATABASE ruoyi DEFAULT CHARACTER SET utf8mb4;
+use ruoyi;
+source C:/Project/RuoYi-master/sql/ry_20261117.sql;
+source C:/Project/RuoYi-master/sql/quartz.sql;</pre>
+</li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.4</span><b>改数据库密码</b>：打开 <code>ruoyi-admin/src/main/resources/application-druid.yml</code>，把 <code>master.password</code> 从默认 <code>1234</code> 改成你的 MySQL root 密码；库名 <code>ruoyi</code>、端口 3306 保持默认即可</span></label>
+<pre># application-druid.yml
+url: jdbc:mysql://localhost:3306/ruoyi?...
+username: root
+password: 1234   ← 改成你的 MySQL root 密码</pre>
+</li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.5</span><b>验证导库成功</b>：DBeaver 连上 <code>ruoyi</code> 库，能查到 <code>sys_user</code>、<code>sys_menu</code> 等表且 <code>sys_user</code> 有 admin 记录</span></label></li>
+</ul>
+<div class="tip"><b>卡点救急：</b><br>
+<b>① SQL 文件 0 字节 / 导入报语法错</b>→ 回 Gitee <code>y_project/RuoYi</code> 的 <code>sql/</code> 目录重新下载这两个文件覆盖，确认非空再导。<br>
+<b>② 数据库密码不对导致连不上</b>→ 核对 <code>application-druid.yml</code> 的 <code>master.password</code> 与 MySQL root 密码一致（默认 1234 只是占位）。<br>
+<b>③ 建库字符集</b>→ 用 utf8mb4，避免中文菜单/字典乱码。<br>
+<b>④ 忘了装 Redis？</b>→ 不用装，这个版本压根不依赖 Redis，之前装了也不影响，放着即可。</div>
+</div>
+
+<!-- 下午 -->
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 启动若依单进程并登录</span><span class="ptime">约 1–1.5 小时</span></div>
+<div class="pgoal">不分离版前端页面（Thymeleaf 模板）已内嵌在后端里，<b>只需启动一个 <code>RuoYiApplication</code></b>，浏览器直接访问 <code>http://localhost</code>（端口 80），登录进后台即得后面 14 天的被测系统。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>IDEA 打开 <code>C:\Project\RuoYi-master</code> 整个项目，确认 Project SDK 是 <b>Java 21</b>、Maven Runner JRE 也是 21；等 Maven 依赖下载完（首次较慢）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>运行 <code>ruoyi-admin</code> 下的 <code>com.ruoyi.RuoYiApplication</code>；控制台出现 <code>Started RuoYiApplication</code> 即成功（<b>端口 80，不是 8080</b>）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.3</span>浏览器访问 <code>http://localhost</code>，输入默认账号 <code>admin</code> / 密码 <code>admin123</code> 登录；点一遍「系统管理 → 用户管理」的新增 / 修改 / 删除 / 查询，各截图留存</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.4</span><b>验证（三条全过）</b></span></label>
+<ul class="sublist">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">能打开登录页并登录成功</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">至少 3 个模块能增删改查、页面截图已留</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">后台新增一个用户后，去 DBeaver 查 <code>sys_user</code> 表能查到（第一次「界面值 vs 库值」核对）</span></label></li>
+</ul>
+</li>
+</ul>
+<div class="tip"><b>卡点救急：</b><br>
+<b>① 端口 80 被占</b>→ 80 端口常被 IIS/Skype 等占用，可改 <code>application.yml</code> 里 <code>server.port</code> 为 8080，然后访问 <code>http://localhost:8080</code>。<br>
+<b>② 报数据库连接失败</b>→ 核对 <code>application-druid.yml</code> 的 <code>master.password</code> 与 MySQL root 密码、库 <code>ruoyi</code> 已导入。<br>
+<b>③ Maven 依赖下载慢</b>→ 配阿里云镜像（<code>settings.xml</code> 里加 mirror）。<br>
+<b>④ 报类文件版本 / JDK 错</b>→ IDEA 的 Project SDK 和 Maven Runner JRE 都设成 21（master 分支是 Spring Boot 4.x，要求 JDK 17+）。<br>
+<b>⑤ 页面样式错乱</b>→ 确认是访问 <code>http://localhost</code>（由后端渲染），不是去点本地 html 文件。</div>
+</div>
+
+<!-- 晚上 -->
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 装测试工具 + 建作品目录</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">把工具和目录一次性备齐，Day 2 直接开始写用例。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>装 Postman（接口测试用，官网免费版）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>缺陷记录二选一：装禅道开源版，<b>或</b>先建「缺陷跟踪表.xlsx」（编号 / 模块 / 标题 / 严重级别 / 优先级 / 前置条件 / 复现步骤 / 预期结果 / 实际结果 / 状态 / 截图附件）——Day 6 同样能练提缺陷</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.3</span>建工作目录，如 <code>D:\测试练习\软件测试交付包\</code>，内建 4 个子目录：</span></label>
+<ul class="sublist">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><code>01-测试用例集\</code></span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><code>02-缺陷报告\</code></span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><code>03-测试报告\</code></span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><code>截图\</code></span></label></li>
+</ul>
+</li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.4</span>写 <code>README.md</code>，首行标注「自建环境 · 模拟数据 · 学习项目，非公司真实项目」，并记下：系统=不分离版若依 RuoYi v4.8.4、访问地址 <code>http://localhost</code>、数据库名/账号、管理员账号、MySQL 端口 3306、今天装了哪些工具</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.5</span><b>验证：</b>目录结构齐、README 有标注、Postman 能打开、缺陷记录模板可用</span></label></li>
+</ul>
+</div>
+
+<!-- 收工自检 -->
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 1 收工自检（全勾才进入 Day 2）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">MySQL 8 服务在跑、<code>ruoyi</code> 库已导入且 <code>sys_user</code> 有 admin 记录</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">若依能登录、≥3 模块能增删改查、页面截图已留（<code>http://localhost</code>）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">DBeaver 能连库并查到 <code>sys_user</code> 等表</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">至少完成 1 次「后台新增 → 查库确认落库」核对</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">Postman、缺陷记录模板、作品目录与 README 标注就位</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程未投简历、未约面</span></label></li>
+</ul>
+</div>
+
+<div class="foot">所有练习产出统一标注「自建环境 / 模拟数据 / 学习项目」。本卡对应<b>不分离版若依 RuoYi v4.8.4</b>（前端内嵌、Ehcache 缓存、无需 Redis/Node）；若版本不同导致配置项略有出入，以源码内 README 为准，目标不变（MySQL + 单进程后端跑通、能登录、能增删改查）。配套：<code>software-testing-15day-plan.html</code> / <code>Day1-操作卡.txt</code>。</div>
+</div>
+
+<script>
+(function(){
+  var KEY='day1_checklist_ruoyi_standalone_v2';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

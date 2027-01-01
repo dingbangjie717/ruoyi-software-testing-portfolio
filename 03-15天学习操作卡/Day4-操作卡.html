@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 操作卡 · 用例设计②：判定表 + 场景法</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 4 · 操作卡（用例设计②：判定表 + 场景法）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2026-12-31 · 点击勾选，进度自动保存在本机</div>
+
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">掌握 <b>判定表</b>（多条件组合）与 <b>场景法</b>（业务流程流），并用它们<b>复核你已完成的 61 条用例集</b>、查漏补缺</div>
+<div class="d">判据：能脱稿讲清「什么时候用判定表、什么时候用场景法」，并用判定表把若依登录的多条件优先级列对、用场景法把「用户增改删」主流程与异常分支走全。你的 61 条用例已提前做完，今天<b>不重复造轮子</b>，重点是方法内化 + 查漏 + 面试口径。</div>
+</div>
+
+<div class="prog">
+<div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div>
+</div>
+
+<!-- 上午 -->
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 两个方法的原理</span><span class="ptime">约 1.5 小时</span></div>
+<div class="pgoal">等价类/边界值解决「单个输入框怎么取值」；判定表和场景法解决「多个条件怎么组合」「多步骤流程怎么串」。四种方法合起来才是完整的黑盒用例设计能力，面试必问。</div>
+
+<h3>1. 判定表：把「多个条件的组合 → 对应动作」列成一张表</h3>
+<div class="note">
+<b>什么时候用：</b>输出<b>取决于多个条件的组合</b>，且条件之间有先后顺序/优先级时（如登录：验证码、空值、长度、账号状态、密码错误次数…）。<br>
+<b>四个组成部分：</b><br>
+• <span class="term">条件桩</span> = 所有输入条件（如「验证码正确？」「账号已停用？」）<br>
+• <span class="term">动作桩</span> = 所有可能结果（如「登录成功」「提示验证码错误」）<br>
+• <span class="term">条件项</span> = 每列里各条件取 Y/N（或具体值）<br>
+• <span class="term">动作项</span> = 该组合下触发哪个动作<br>
+<b>一列 = 一条规则 = 一条用例</b>；规则数理论 2ⁿ，可合并/化简，但<b>优先级顺序不能乱</b>。
+</div>
+<p>若依 <code>SysLoginService.login()</code> 的真实判断顺序（已核对源码，<b>从上到下先命中先抛出</b>）：</p>
+<table>
+<tr><th>顺序</th><th>条件</th><th>命中后动作 / 文案（messages.properties）</th></tr>
+<tr><td>1</td><td>验证码错误</td><td><code>验证码错误</code>（CaptchaException）</td></tr>
+<tr><td>2</td><td>账号或密码为空</td><td><code>用户不存在/密码错误</code>（not.null → UserNotExistsException）</td></tr>
+<tr><td>3</td><td>密码长度 &lt;5 或 &gt;20 / 账号长度越界</td><td><code>用户不存在/密码错误</code></td></tr>
+<tr><td>4</td><td>IP 命中黑名单 <code>sys.login.blackIPList</code></td><td><code>login.blocked</code>（BlackListException）</td></tr>
+<tr><td>5</td><td>用户不存在</td><td><code>用户不存在/密码错误</code>（user.not.exists）</td></tr>
+<tr><td>6</td><td><code>del_flag='2'</code> 已删除</td><td><code>对不起，您的账号已被删除</code>（user.password.delete）</td></tr>
+<tr><td>7</td><td><code>status</code> 停用</td><td class="hi"><code>用户已封禁，请联系管理员</code>（user.blocked）</td></tr>
+<tr><td>8</td><td>密码连错次数 &gt; <code>maxRetryCount=5</code></td><td><code>密码输入错误5次，帐户锁定10分钟</code></td></tr>
+<tr><td>9</td><td>密码不匹配</td><td><code>用户不存在/密码错误</code></td></tr>
+<tr><td>10</td><td>以上全通过</td><td class="hi">登录成功，跳转首页</td></tr>
+</table>
+<div class="tip"><b>这页最值钱的一条：</b>验证码校验在<b>最前面</b>，空值/长度在它之后；停用判断（第 7 步）在密码校验（第 8、9 步）<b>之前</b>。所以「停用账号 + 密码也错」只会提示「用户已封禁」，而不是「密码错误」——这就是判定表「优先级」的意义，也是你 TC-LOGIN-007 预期的源码依据。很多人凭感觉以为先判空、先判密码，全错。</div>
+
+<h3>2. 场景法：顺着业务流程串「基本流 + 备选流 + 异常流」</h3>
+<div class="note">
+<b>什么时候用：</b>验证一个<b>完整业务流程</b>能不能走通、各分支有没有漏（如「新增→修改→删除用户」、下单→支付→发货）。<br>
+• <span class="term">基本流（Happy Path）</span> = 一切顺利的主干路径<br>
+• <span class="term">备选流</span> = 合理但非主干的分支（如查询、取消、返回重填）<br>
+• <span class="term">异常流</span> = 出错路径（如校验失败、越权、删除被拦截、会话超时）<br>
+<b>做法：</b>先画主流程 → 每个节点问「这里可能走偏吗」→ 把偏出去的分支各写成一条用例。
+</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>能说出判定表四要素（条件桩/动作桩/条件项/动作项），并解释「一列 = 一条规则 = 一条用例」</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>照源码背出若依登录前 4 步顺序，说清「为什么停用账号不提示密码错误」</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.3</span>能区分基本流 / 备选流 / 异常流，各举若依用户管理的一个例子</span></label></li>
+</ul>
+</div>
+
+<!-- 下午 -->
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 用两法复核 61 条用例集、查漏补缺</span><span class="ptime">约 2 小时</span></div>
+<div class="pgoal">打开 <code>若依管理系统-测试用例集.xlsx</code>，用判定表检查登录组合是否覆盖、用场景法检查用户主流程分支是否漏。缺口用「新增几条用例」补齐，编号顺延现有 <code>TC-xxx</code>。</div>
+
+<h3>A. 判定表实操：登录多条件组合规则（挑 8 条代表规则）</h3>
+<p>把上面 10 步优先级转成判定表（只列关键列，<code>Y</code>=是 / <code>N</code>=否 / <code>—</code>=因前面已命中不再判断）：</p>
+<table>
+<tr><th>规则</th><th>验证码错</th><th>账号/密码空</th><th>用户停用</th><th>密码错次&gt;5</th><th>密码错误</th><th>预期动作（命中即停）</th><th>现有用例覆盖</th></tr>
+<tr><td>R1</td><td>Y</td><td>—</td><td>—</td><td>—</td><td>—</td><td>验证码错误</td><td class="hi">TC-LOGIN-004/005</td></tr>
+<tr><td>R2</td><td>N</td><td>Y</td><td>—</td><td>—</td><td>—</td><td>用户不存在/密码错误</td><td class="hi">TC-LOGIN-002/003</td></tr>
+<tr><td>R3</td><td>N</td><td>N</td><td>Y</td><td>—</td><td>—</td><td>用户已封禁，请联系管理员</td><td class="hi">TC-LOGIN-007</td></tr>
+<tr><td>R4</td><td>N</td><td>N</td><td>N</td><td>Y</td><td>—</td><td>密码输入错误5次，帐户锁定10分钟</td><td class="hi">TC-LOGIN-009</td></tr>
+<tr><td>R5</td><td>N</td><td>N</td><td>N</td><td>N</td><td>Y</td><td>用户不存在/密码错误</td><td class="hi">TC-LOGIN-006</td></tr>
+<tr><td>R6</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td class="hi">登录成功</td><td class="hi">TC-LOGIN-001</td></tr>
+<tr><td>R7 <span class="warn">补</span></td><td>N</td><td>N</td><td>Y（停用）</td><td>—</td><td>Y（密码也错）</td><td>仍提示「用户已封禁」（停用优先于密码）</td><td class="warn">缺口 → 建议补 1 条</td></tr>
+<tr><td>R8 <span class="warn">补</span></td><td>Y（验证码错）</td><td>Y（密码空）</td><td>—</td><td>—</td><td>—</td><td>仍提示「验证码错误」（验证码最优先）</td><td class="warn">缺口 → 建议补 1 条</td></tr>
+</table>
+<div class="tip"><b>为什么 R7/R8 值得补：</b>它们专门验证「<b>优先级</b>」——两个条件同时不满足时，到底报哪个错。这是判定表独有的价值，等价类/边界值覆盖不到「组合 + 先后」，也是面试官爱追问的点（「如果用户被停用同时密码错误，提示什么？为什么？」）。跑一次确认后，把结果补进用例集即可。</div>
+
+<h3>B. 场景法实操：「新增 → 修改 → 删除用户」主流程与分支</h3>
+<pre>基本流：登录 → 用户管理 → 新增 test_xxx（成功）→ 编辑备注（修改成功）→ 删除（逻辑删除，列表不显示）
+备选流：新增后按登录名条件查询定位该用户 / 编辑时保持自身登录名不变 / 删除后同登录名复用再新增
+异常流：新增账号重复(拦) · 手机号重复(拦) · 长度越界(拦) · 删除当前登录用户自身(拦) · 停用后无法登录 · 越权访问被拦</pre>
+<p>拿这张流去比对 <code>TC-USER-001~016</code>：基本流对应 003/012/015，备选流对应 002/012/015，异常流对应 004~011/013/014/016。<b>核对是否每条分支都有用例</b>，尤其「异常流里被拦截的动作，预期有没有写清具体提示文案」。</p>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>把上面 R1~R6 与你的 TC-LOGIN-001~010 逐条对上，确认主规则已覆盖</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>实测 R7（停用+密码错）、R8（验证码错+空值）两条优先级组合，把结果补进用例集</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.3</span>照场景法流程核对 TC-USER-001~016，确认基本流/备选流/异常流无遗漏分支</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.4</span>自检：判定表管「多条件组合与优先级」，场景法管「流程串与分支」，二者互补不重复</span></label></li>
+</ul>
+</div>
+
+<!-- 晚上 -->
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 面试口径输出 + 录音回放</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">方法不是背定义，是能结合若依例子讲清「我怎么用它设计/复核用例」。合上资料口述并录音。</div>
+<div class="note"><b>30 秒标准答法（练到脱稿）：</b><br>
+「黑盒常用四种：等价类、边界值解决单字段取值；<b>判定表</b>用于多条件组合，比如若依登录要同时考虑验证码、空值、停用、锁定、密码，我按源码的判断优先级列判定表，一列就是一条用例，还能测出『停用+密码错先报封禁』这种优先级组合；<b>场景法</b>用于业务流程，比如新增→修改→删除用户，我按基本流、备选流、异常流把每条分支铺开，保证主流程通、异常有拦截。四种搭配着用，既覆盖单点又覆盖组合和流程。」</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>合上资料，用上面的口径脱稿讲一遍判定表 + 场景法，举若依登录和用户管理的例子</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>手机录音回放，检查有没有卡壳或「大概、应该」这类模糊表述</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.3</span>能回答追问：「判定表和正交表有什么区别？」（答：判定表适合条件少、要列全组合与优先级；正交表适合条件多、用最少用例覆盖两两组合，日后进阶）</span></label></li>
+</ul>
+</div>
+
+<!-- 收工自检 -->
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 4 收工自检（全勾进 Day 5）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">能讲清四种黑盒方法各自解决什么问题、什么时候用哪个</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">用判定表核对过登录多条件优先级，补了 R7/R8 优先级组合用例</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">用场景法核对过「新增→修改→删除用户」主流程与异常分支，无遗漏</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">合上资料能脱稿 30 秒讲清判定表 + 场景法（已录音）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程未投简历、未约面</span></label></li>
+</ul>
+</div>
+
+<div class="foot">今天的两个方法用来<b>复核与强化</b>你已完成的 <code>若依管理系统-测试用例集.xlsx</code>（61 条，60 Pass / 1 Fail），不推翻重来；R7/R8 两条优先级组合实测后顺延补入即可。判断顺序均核对自本地若依 v4.8.4 源码 <code>SysLoginService.java</code> / <code>SysPasswordService.java</code> / <code>application.yml</code> / <code>messages.properties</code>。配套：<code>Day3-操作卡.html</code>、<code>若依管理系统-测试计划.html</code>、<code>software-testing-15day-plan.html</code>。明天 Day 5 进入接口测试（HTTP + Postman）。</div>
+</div>
+
+<script>
+(function(){
+  var KEY='day4_checklist_decision_scenario_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

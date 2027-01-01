@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 操作卡 · 用例设计①：等价类 + 边界值</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 3 · 操作卡（用例设计①：等价类 + 边界值）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2026-12-31 · 点击勾选，进度自动保存在本机</div>
+
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">用<b>等价类划分 + 边界值分析</b>，为「登录」和「新增用户」写出 <b>25+ 条规范用例</b></div>
+<div class="d">判据：字段齐全（8 项）、<b>预期结果可判定且有依据</b>（照若依真实校验/提示文案写，不凭感觉）。今天开始真正往你的 Excel「测试用例表」里加行，编号顺延接在现有 <code>TC-013</code> 之后。</div>
+</div>
+
+<div class="prog">
+<div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div>
+</div>
+
+<!-- 上午 -->
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 两个方法的原理</span><span class="ptime">约 1.5 小时</span></div>
+<div class="pgoal">这两个方法是初级测试用得最多的黑盒用例设计法，几乎每场面试都问。先理解「为什么这样取样」，再动手。</div>
+
+<h3>1. 等价类划分：把海量输入分成几「类」，每类挑一个代表</h3>
+<div class="note">
+<b>思想：</b>程序对同一「类」里的所有输入，处理逻辑是一样的 → 没必要逐个测，每类取 1 个代表即可。<br>
+<b>有效等价类：</b>符合需求、程序应接受的输入集合。<br>
+<b>无效等价类：</b>不符合需求、程序应拒绝并提示的输入集合。<br>
+<b>规则：</b>有效类要覆盖「正常能过」，<b>每一个无效类都要单独测一条</b>（因为程序拒绝每类的原因/提示可能不同，不能合并）。
+</div>
+<p>以「新增用户 · 登录账号」为例（若依前端 <code>minlength:2, maxlength:20</code>）：</p>
+<table>
+<tr><th>编号</th><th>等价类</th><th>代表性输入</th><th>预期</th></tr>
+<tr><td>V1</td><td class="hi">有效：2–20 位、非数字开头、不重复</td><td><code>test_001</code></td><td>校验通过</td></tr>
+<tr><td>I1</td><td class="warn">无效：少于 2 位</td><td><code>a</code></td><td>长度不足，拦截</td></tr>
+<tr><td>I2</td><td class="warn">无效：超过 20 位</td><td>21 个字符</td><td>长度超限，拦截</td></tr>
+<tr><td>I3</td><td class="warn">无效：数字开头</td><td><code>1abc</code></td><td>格式错误，拦截</td></tr>
+<tr><td>I4</td><td class="warn">无效：含特殊字符/空格</td><td><code>test@#$</code></td><td>格式错误，拦截</td></tr>
+<tr><td>I5</td><td class="warn">无效：与已有账号重复</td><td><code>admin</code></td><td>提示「用户已经存在」</td></tr>
+<tr><td>I6</td><td class="warn">无效：空</td><td>不填</td><td>必填项校验，拦截</td></tr>
+</table>
+
+<h3>2. 边界值分析：错误最爱发生在「边界上」</h3>
+<div class="note">
+<b>为什么：</b>大量 bug 出在 <code>&lt;</code> 写成 <code>&lt;=</code>、<code>max</code> 差一位这类边界判断，所以要在边界附近专门取点。<br>
+<b>三个点（记牢）：</b><br>
+• <b>上点</b> = 边界值本身（如 2 和 20）<br>
+• <b>离点</b> = 离上点最近、且落在另一侧的点（如 1 和 21）<br>
+• <b>内点</b> = 有效区间内任意一点（如 10）<br>
+<b>口诀：</b>闭区间 [2,20] → 取 <b>1、2、10、20、21</b> 这 5 个数，等于「刚好不够 / 刚好够 / 中间 / 刚好够 / 刚好超」。
+</div>
+
+<h3>3. 若依真实字段边界对照（今天用例的「预期依据」，已核对源码）</h3>
+<table>
+<tr><th>字段 / 位置</th><th>真实规则（来源）</th><th>边界值取样</th></tr>
+<tr><td>新增用户 · 登录账号 <code>loginName</code></td><td>必填，前端 <code>minlength:2, maxlength:20</code>；后端 <code>@Size(max=30)</code>；远程查重 <code>checkLoginNameUnique</code>（「用户已经存在」）</td><td>1 / 2 / 10 / 20 / 21 / 空 / admin / 数字开头 / 特殊字符</td></tr>
+<tr><td>新增用户 · 登录密码 <code>password</code></td><td>必填，前端 <code>minlength:5, maxlength:20</code>，<code>specialSign:true</code>（禁特殊字符）；文案「* 5-50个字符」</td><td>4 / 5 / 10 / 20 / 21 / 空 / 含特殊字符</td></tr>
+<tr><td>新增用户 · 用户名称 <code>userName</code></td><td>必填，<code>maxlength:30</code></td><td>空 / 1 / 30 / 31</td></tr>
+<tr><td>新增用户 · 邮箱 <code>email</code></td><td>格式校验 <code>email:true</code>，<code>maxlength:50</code>，查重「Email已经存在」</td><td>合法 / 无@ / 超长 / 重复</td></tr>
+<tr><td>新增用户 · 手机号 <code>phonenumber</code></td><td><code>isPhone:true</code>（11 位），<code>maxlength:11</code>，查重「手机号码已经存在」</td><td>合法11位 / 10位 / 12位 / 字母 / 重复</td></tr>
+<tr><td><b>登录页 · 账号/密码</b></td><td class="warn"><b>注意！前端没有 maxlength/minlength 限制</b>，校验在后端 <code>SysLoginService</code></td><td>空 / 超长 / 错误 → 均走后端提示文案（见下午表）</td></tr>
+<tr><td>登录页 · 验证码 <code>validateCode</code></td><td><code>maxlength:5</code>，后端校验「验证码错误」</td><td>空 / 错 / 正确</td></tr>
+</table>
+<div class="tip"><b>这页最值钱的一条：</b>「新增用户」有前端长度边界（2–20、5–20），「登录」账号密码框<b>没有</b>前端长度边界，超长/空都会发到后端得到「用户不存在/密码错误」。很多人不查源码就照抄，把新增的边界套到登录上，预期全写错 —— 你按这张对照表写，就是「依据设计」的规范用例。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>能说清「有效等价类 / 无效等价类」，并解释为什么每个无效类要单独写一条</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>对着 [2,20] 说出上点(2,20)、离点(1,21)、内点(10)，并解释 1/2/20/21 各测什么</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.3</span>记住「新增有前端长度边界、登录账号密码没有」这个关键区别</span></label></li>
+</ul>
+</div>
+
+<!-- 下午 -->
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 设计「登录」用例，写满 15+ 条</span><span class="ptime">约 2 小时</span></div>
+<div class="pgoal">打开 <code>http://localhost</code> 的登录页，对照真实提示文案，把下面这批用例逐条写进 Excel（编号顺延 <code>TC-014</code> 起）。预期结果直接用若依原文，判定无歧义。</div>
+
+<div class="note"><b>登录页真实提示文案（<code>messages.properties</code>，写预期就用这些原话）：</b><br>
+• 验证码不对 → <code>验证码错误</code><br>
+• 账号不存在 / 密码错误 → <code>用户不存在/密码错误</code><br>
+• 账号已停用 → <code>用户已封禁，请联系管理员</code><br>
+• 账号已删除 → <code>对不起，您的账号已被删除</code><br>
+• 密码连错达上限 → <code>密码输入错误{0}次，帐户锁定10分钟</code>）<br>
+• 正确 → 登录成功，跳转系统首页</div>
+
+<h3>登录用例参考清单（有效 + 无效等价类 + 边界值）</h3>
+<table>
+<tr><th>编号</th><th>用例标题</th><th>测试输入（账号 / 密码 / 验证码）</th><th>预期结果</th><th>覆盖方法</th></tr>
+<tr><td>TC-014</td><td>正确账号密码登录</td><td>admin / admin123 / 正确</td><td class="hi">登录成功，跳转首页</td><td>有效等价类</td></tr>
+<tr><td>TC-015</td><td>账号为空</td><td>空 / admin123 / 正确</td><td>用户不存在/密码错误</td><td>无效等价类</td></tr>
+<tr><td>TC-016</td><td>密码为空</td><td>admin / 空 / 正确</td><td>用户不存在/密码错误</td><td>无效等价类</td></tr>
+<tr><td>TC-017</td><td>验证码为空</td><td>admin / admin123 / 空</td><td>验证码错误</td><td>无效等价类</td></tr>
+<tr><td>TC-018</td><td>验证码错误</td><td>admin / admin123 / 错码</td><td>验证码错误</td><td>无效等价类</td></tr>
+<tr><td>TC-019</td><td>密码错误</td><td>admin / 错密码 / 正确</td><td>用户不存在/密码错误</td><td>无效等价类</td></tr>
+<tr><td>TC-020</td><td>账号不存在</td><td>not_exist / admin123 / 正确</td><td>用户不存在/密码错误</td><td>无效等价类</td></tr>
+<tr><td>TC-021</td><td>账号超长</td><td>31+ 字符账号 / admin123 / 正确</td><td>用户不存在/密码错误（后端校验，非前端拦截）</td><td>边界值·离点</td></tr>
+<tr><td>TC-022</td><td>密码超长</td><td>admin / 51+ 字符 / 正确</td><td>用户不存在/密码错误</td><td>边界值·离点</td></tr>
+<tr><td>TC-023</td><td>账号含特殊字符</td><td>admin@# / admin123 / 正确</td><td>用户不存在/密码错误</td><td>无效等价类</td></tr>
+<tr><td>TC-024</td><td>账号密码含前后空格</td><td>" admin " / " admin123 " / 正确</td><td>记录实际结果（验证是否 trim）</td><td>无效等价类</td></tr>
+<tr><td>TC-025</td><td>已停用账号登录</td><td>已停用的 test 账号 / 正确密码 / 正确</td><td>用户已封禁，请联系管理员</td><td>无效等价类</td></tr>
+<tr><td>TC-026</td><td>退出后重新登录</td><td>登录→退出→再登 admin/admin123</td><td>两次均成功</td><td>场景/状态</td></tr>
+<tr><td>TC-027</td><td>验证码刷新后再次登录</td><td>点验证码换一张→用新码登录</td><td>登录成功</td><td>场景</td></tr>
+<tr><td>TC-028</td><td>大小写敏感验证</td><td>ADMIN / admin123 / 正确</td><td>用户不存在/密码错误</td><td>无效等价类</td></tr>
+</table>
+<div class="tip"><b>关于 TC-024：</b>预期写「记录实际结果」是因为要你<b>实测后据实判定</b>——若依是否 trim 空格、会成功还是失败，别猜；跑完按实际现象回填并补上确定预期。这也练了「预期不能凭感觉」。<br><b>关于密码锁定：</b>连续输错多次会触发「帐户锁定10分钟」，测这条会锁住 admin，建议放最后、或先另建一个测试账号再测，别把主账号锁了耽误后面。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>按上表把 TC-014~028 共 15 条写进 Excel（8 个字段填全，预期用若依原文）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>自己再补 1–2 条登录用例（如「记住我」「回车提交」），凑满 15+ 条</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.3</span>核对每条都能一眼判定「通过 / 不通过」，没有「大概、应该」类模糊预期</span></label></li>
+</ul>
+</div>
+
+<!-- 晚上 -->
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 补「新增用户」用例 + 巩固 8 个标准字段</span><span class="ptime">约 1.5 小时</span></div>
+<div class="pgoal">新增用户页有真实前端边界，是练等价类 + 边界值的最佳靶子。这批写完，登录 + 新增合计就超 25 条了。</div>
+
+<h3>新增用户用例重点（编号顺延，如 TC-029 起）</h3>
+<table>
+<tr><th>字段</th><th>边界值 / 等价类用例（各挑代表即可，不必全写）</th><th>预期依据</th></tr>
+<tr><td>登录账号</td><td>空 / 1位(a) / 2位(ab) / 20位 / 21位 / 数字开头(1abc) / 特殊字符 / 重复(admin)</td><td><code>minlength:2, maxlength:20</code>；重复提示「用户已经存在」</td></tr>
+<tr><td>登录密码</td><td>空 / 4位 / 5位 / 20位 / 21位 / 含特殊字符</td><td><code>minlength:5, maxlength:20, specialSign:true</code>；「* 5-50个字符」</td></tr>
+<tr><td>用户名称</td><td>空 / 1位 / 30位 / 31位</td><td>必填，<code>maxlength:30</code></td></tr>
+<tr><td>邮箱</td><td>合法 / 无@ / 超50位 / 重复已有邮箱</td><td><code>email:true</code>；重复「Email已经存在」</td></tr>
+<tr><td>手机号</td><td>合法11位 / 10位 / 12位 / 字母 / 重复</td><td><code>isPhone:true</code>；重复「手机号码已经存在」</td></tr>
+</table>
+
+<div class="note"><b>用例的 8 个标准字段（背下来，和你 Excel 列一一对应）：</b><br>
+① 用例编号　② 所属模块　③ 用例标题　④ 前置条件　⑤ 测试步骤　⑥ 测试数据　⑦ 预期结果　⑧ 实际结果 / 执行结果<br>
+（你的 Excel 里另有「关联缺陷编号」，共 10 列，是 8 字段的实操扩展版。）<br>
+<b>写用例三个合格线：</b>标题一句话说清「测什么」；步骤别人照着能复现；<b>预期结果可判定</b>（有明确文案或明确状态，不写「正常」「无误」）。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>为新增用户写出 ≥10 条用例，重点覆盖 loginName 的 1/2/20/21 边界与 password 的 4/5/20/21 边界</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>核对整份用例集：登录 + 新增合计 <b>25+ 条</b>，8 个字段齐全、预期可判定</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.3</span>抽查 3 条，合上资料能说出它「用的是哪个方法、依据若依哪条规则」</span></label></li>
+</ul>
+</div>
+
+<!-- 收工自检 -->
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 3 收工自检（全勾进 Day 4）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">能讲清等价类（有效/无效）与边界值（上点/离点/内点），各举若依例子</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">Excel「测试用例表」新增 ≥25 条规范用例（登录 15+ / 新增 10+），编号接 TC-014 顺延</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">每条预期结果都可判定、有源码/文案依据，无「正常/无误」这类模糊表述</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">能背出用例的 8 个标准字段</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程未投简历、未约面</span></label></li>
+</ul>
+</div>
+
+<div class="foot">今天的用例全部落到你现有的 <code>软件测试交付模板-用例表与缺陷跟踪表.xlsx</code>「测试用例表」，编号顺延 TC-014 起（与 TC-001~013 同表）。明天 Day 4 用判定表 + 场景法补齐多条件组合与主流程，汇总成 40+ 条《测试用例集》。边界与文案均核对自本地若依 v4.8.4 源码（<code>add.html</code> / <code>login.html</code> / <code>messages.properties</code> / <code>SysUser.java</code>）。配套：<code>Day2-操作卡.html</code> / <code>software-testing-15day-plan.html</code>。</div>
+</div>
+
+<script>
+(function(){
+  var KEY='day3_checklist_equivalence_boundary_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

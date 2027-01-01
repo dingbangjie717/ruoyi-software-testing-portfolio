@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 13 操作卡 · 面试口径②：空窗·稳定性·薪资·反问</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.redline{background:rgba(232,139,139,.07);border:1px solid rgba(232,139,139,.32);border-left:3px solid var(--red);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.redline b{color:var(--red)}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 13 · 操作卡（面试口径②：空窗·稳定性·薪资·反问）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2027-01-05 · 点击勾选，进度自动保存在本机</div>
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">把<b>空窗、毕业后去向、为何转测试、悟空经历、薪资与反问</b>讲顺——沿用已定真实口径，不虚构、不硬编</div>
+<div class="d">验收：空窗与稳定性口径任抽一题 30–60 秒答完、不触红线。对应原 15 天计划 Day14 上午 + 晚上。</div>
+</div>
+<div class="prog"><div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div></div>
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 自我介绍 + 毕业后去向 + 空窗</span><span class="ptime">约 1.5 小时</span></div>
+<div class="pgoal">真实锚点固定不变：河南工业大学计算机本科 2019.09–2023.06；悟空出行企微客服 2025.07–2026.03（8 个月）；毕业过渡自学 Java；空窗如实说。</div>
+<h3>1. 自我介绍（约 40 秒，不提虚构经历）</h3>
+<div class="note">「我叫丁帮杰，河南工业大学计算机本科 2023 年毕业。毕业后过渡期主要自学 Java、做基础 CRUD 练习，2025 年 7 月到 2026 年 3 月在悟空出行做企业微信客服，8 个月一线，负责受理用户咨询与异常反馈、按流程跟进闭环。之后有一段空窗，这段时间我确定转做软件测试，系统学了黑盒方法、接口测试和数据核对，并自己搭了一套若依练习系统，完整走了一遍测试流程，用例集、缺陷表、测试报告都能打开。这次想找郑州的初级功能测试岗位，从基础做起。」</div>
+         <h3>2. 空窗 / 毕业后去向 · 口径要点</h3>
+<table><tr><th>可能问</th><th>如实答法骨架</th></tr>
+<tr><td>毕业后到 2025 年在做什么</td><td>过渡期以自学 Java、做基础练习为主，也在找方向，没有相关正式工作经历——<b>不编公司、不编两年 Java</b></td></tr>
+<tr><td>为什么有一段空窗</td><td>坦承状态调整 + 重新定位方向，空窗期把测试基本功和一套完整作品补齐了；<b>不找借口、不编在职</b></td></tr>
+<tr><td>悟空为什么离开 / 被辞退怎么说</td><td>如实说明岗位与预期方向不符、后续决定转向技术岗；<b>不编离职理由、不夸大</b></td></tr>
+<tr><td>为什么转测试</td><td>客服一线练就的「准确记录问题、复现路径、按流程闭环」与测试契合，且更适应讲证据的工作；<b>用可迁移能力承接，不硬说自己一直想做测试</b></td></tr></table>
+         <div class="redline"><b>绝对红线：</b>不恢复已撤的「两年 Java 工作」「中赞数据标注」等虚构经历；不把悟空 8 个月说成量化业绩；不把个人练习说成公司真实项目；不谈已投出的旧虚构简历（若被问及履历不一致，如实说明以本份真实口径为准）。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>40 秒自我介绍脱稿讲顺，真实锚点准确</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>空窗/毕业后去向/为何转测试/悟空离开各 30–60 秒如实答完</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.3</span>不触虚构红线，不背已作废经历</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 稳定性与「凭什么录用你」</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">转行 + 空窗，面试官最担心「来了又走」，要用具体行动证明稳定性。</div>
+<h3>稳答要点（用行动而非表态）</h3>
+<pre>· 稳定性：明确「已确定转测试并落到行动」——自建系统、75 条用例、完整交付包，
+  是实打实投入的结果，不是临时起意；选择郑州、从初级功能测试起步，预期匹配。
+· 凭什么录用：① 计算机科班基础 ② 客服练出的记录与闭环习惯
+  ③ 已具备可演示的功能+接口+SQL 核对作品，上手成本低
+  ④ 清楚自己边界（自动化/性能还没做），愿意按项目需要补。
+· 到岗时间：据实说（如「一周内/随时」，别含糊也别乱承诺）。</pre>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>能用可演示作品证明「方向已定、不是临时起意」</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>「凭什么录用你」答出 3–4 条具体依据，不空喊</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 薪资口径 + 收尾反问</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">薪资别被标称 JD 带高预期，反问要显得认真而非挑刺。</div>
+<h3>薪资与反问</h3>
+<div class="note"><b>薪资口径：</b>郑州初级功能测试按 <b>5–8K</b> 谈。招聘页常见「7–10K」往往附带自动化/脚本要求，别被带高预期；可答「结合我目前功能测试 + 接口 + SQL 核对的实际能力，期望在 5–8K 区间，具体看岗位职责和培养空间」。</div>
+         <h3>收尾反问（选 2–3 个，别问薪资以外还问加班）</h3>
+<pre>· 「这个岗位前期主要做功能测试还是也会涉及接口/自动化？」
+· 「团队目前用例和缺陷是用什么工具管理？」
+· 「对新人前 1–2 个月的上手，有没有比较明确的带教或流程？」
+· 「我入职后最需要先补哪块能力？」（显得愿意对齐要求）</pre>
+         <div class="acc"><b>面试一句话（可迁移能力）：</b>「悟空 8 个月一线，核心是把问题场景、触发条件、报错信息准确记录并按流程跟进到闭环——这套习惯正好对上测试里提缺陷、写用例、做回归，我也确实更适应这种贴近问题、讲证据的工作。」</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>薪资口径稳在 5–8K、不被标称 JD 带偏</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>备好 2–3 个得体的收尾反问</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.3</span>可迁移能力口径脱稿讲顺并录音</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 13 收工自检（全勾进下一天）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">空窗/毕业后去向/为何转测试/悟空离开任抽一题 30–60 秒答完</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">薪资 5–8K、反问、可迁移能力口径讲顺</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程不触虚构红线、不硬编经历</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程未投简历、未约面</span></label></li>
+</ul>
+</div>
+<div class="foot">空窗与稳定性口径沿用 USER.md 与工作日志已定真实锚点（河南工业大学计算机本科 2019.09–2023.06、悟空出行企微客服 2025.07–2026.03 共 8 个月、毕业过渡自学 Java）。原 interview-gap-scripts-pivot.html 已清理，以 15 天计划与本卡为准。下一天进入「全流程模拟面试 + 15 天验收总表」。</div>
+</div>
+<script>
+(function(){
+  var KEY='day13_checklist_interview_gap_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body></html>

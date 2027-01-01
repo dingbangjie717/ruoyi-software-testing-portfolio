@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>若依管理系统 · 测试计划（v1.0）</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px;padding:0 18px 80px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:26px;font-weight:600;margin-bottom:8px}
+h2{font-size:19px;font-weight:600;margin:38px 0 14px;padding-left:12px;border-left:3px solid var(--blue);scroll-margin-top:64px}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--blue)}
+p{margin-bottom:10px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.cover{background:linear-gradient(135deg,#242b35,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:22px 26px;margin:20px 0 18px}
+.cover .tag{display:inline-block;font-size:12px;color:var(--teal);background:rgba(93,202,165,.12);border:1px solid rgba(93,202,165,.3);border-radius:6px;padding:2px 10px;margin-bottom:10px;letter-spacing:.5px}
+.cover .desc{color:var(--muted);font-size:14px;margin-top:8px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px}
+.meta div{color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+.toc{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:6px}
+.toc .inner{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px}
+.toc a{color:var(--muted);text-decoration:none;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.toc a:hover{color:var(--text);background:var(--card2)}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.2px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:11px 15px;margin:12px 0;font-size:13.3px;color:var(--muted)}
+.note b{color:var(--blue)}
+.warn{background:rgba(239,180,95,.07);border:1px solid rgba(239,180,95,.28);border-left:3px solid var(--amber);border-radius:8px;padding:11px 15px;margin:12px 0;font-size:13.3px;color:var(--muted)}
+.warn b{color:var(--amber)}
+.ok{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:11px 15px;margin:12px 0;font-size:13.3px;color:var(--muted)}
+.ok b{color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.6px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;font-size:12.8px;color:#cfd6e0;line-height:1.6}
+.p0{color:var(--red);font-weight:600}
+.p1{color:var(--amber);font-weight:600}
+.p2{color:var(--blue);font-weight:600}
+.p3{color:var(--muted);font-weight:600}
+.t{color:var(--teal);font-weight:600}
+.mut{color:var(--muted)}
+ul,ol{margin:6px 0 12px 22px}
+li{margin-bottom:5px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media print{
+  body{background:#fff;color:#111}
+  .toc{display:none}
+  .cover,.card,th,.note,.warn,.ok{background:#f6f7f9}
+  th,td{border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>若依后台管理系统 · 测试计划</h1>
+<div class="sub">软件测试学习项目 · 正式交付包 01 / 04 · 丁帮杰 · 郑州 · 2026-12-30</div>
+
+<div class="cover">
+<div class="tag">自建环境 · 模拟数据 · 学习项目</div>
+<div style="font-size:16px;font-weight:600">不分离版 RuoYi v4.8.4 后台管理系统 —— 系统功能测试计划（v1.0）</div>
+<div class="desc">本计划为个人软件测试学习与实践产出，被测系统为本地自建若依开源项目，所有账号、业务数据均为模拟测试数据，非任何公司真实项目或生产环境。</div>
+<div class="meta">
+<div>文档版本：<b>v1.0</b></div>
+<div>编写日期：<b>2026-12-30</b></div>
+<div>编写人：<b>丁帮杰</b></div>
+<div>被测系统：<b>若依 RuoYi v4.8.4（不分离版）</b></div>
+<div>测试类型：<b>功能测试（黑盒）为主 + 接口/数据核对</b></div>
+<div>适用阶段：<b>系统测试 · 交付包前置文档</b></div>
+</div>
+</div>
+
+<div class="toc"><div class="inner">
+<a href="#s1">1 概述</a><a href="#s2">2 系统说明</a><a href="#s3">3 测试环境</a>
+<a href="#s4">4 测试策略</a><a href="#s5">5 范围与模块分解</a><a href="#s6">6 用例规范</a>
+<a href="#s7">7 缺陷规范</a><a href="#s8">8 准入准出</a><a href="#s9">9 进度排期</a>
+<a href="#s10">10 风险应对</a><a href="#s11">11 交付物</a><a href="#sA">附录A 校验速查</a>
+</div></div>
+
+<!-- 1 -->
+<h2 id="s1">1. 测试概述</h2>
+<div class="card">
+<h3>1.1 编写目的</h3>
+<p>为本地自建的若依后台管理系统建立一份<b>系统化、可执行、可追溯</b>的功能测试依据：明确测什么、不测什么、怎么测、用什么标准判定通过、缺陷如何分级流转，以及各阶段交付物。本计划是后续「测试用例集 → 缺陷跟踪表 → 测试报告」三件套的前置纲领，所有用例须在本计划定义的范围内与规范下设计与编号。</p>
+<h3>1.2 项目背景</h3>
+<p>若依（RuoYi）是国内广泛使用的开源后台管理框架，涵盖登录认证、用户/角色/菜单权限、组织字典、日志监控等典型企业级后台功能。以它为被测对象，可完整演练<a class="t">软件测试生命周期</a>（需求梳理 → 计划 → 用例设计 → 执行 → 缺陷管理 → 回归 → 报告），并产出可展示于求职作品集的整套测试文档。</p>
+<h3>1.3 测试目标</h3>
+<ul>
+<li>验证各模块功能符合界面提示、字段校验与业务规则（如唯一性、权限收敛、逻辑删除），<b>确认「预期 vs 实际」有据可依</b>。</li>
+<li>发现稳定可复现的功能缺陷、权限越权与数据一致性问题，按规范提报并跟踪。</li>
+<li>形成 40+ 条规范用例、缺陷记录与测试报告，具备面试展示所需的完整性和专业性。</li>
+</ul>
+<div class="warn"><b>声明：</b>本计划及其全部产出均基于<b>本地自建环境</b>，模拟数据、学习用途，不涉及真实企业系统；测试结论仅针对该自建实例，不作为任何对外质量承诺。</div>
+</div>
+
+<!-- 2 -->
+<h2 id="s2">2. 被测系统说明</h2>
+<div class="card">
+<h3>2.1 真实技术栈与运行形态（已核对本地源码）</h3>
+<table>
+<tr><th>项目</th><th>实际配置</th><th>对测试的影响</th></tr>
+<tr><td>版本 / 形态</td><td>不分离版 RuoYi <b>v4.8.4</b>（pom.xml 确认）</td><td>前端 Thymeleaf 内嵌于后端，Ehcache 缓存；<b>无需 Redis / Node / ruoyi-ui</b></td></tr>
+<tr><td>启动方式</td><td>单进程 <code>com.ruoyi.RuoYiApplication</code></td><td>只需启动一个后端进程，浏览器直接访问</td></tr>
+<tr><td>访问地址 / 端口</td><td><code>http://localhost</code>（<code>server.port: 80</code>，80 被占改 8080）</td><td>URL 中无需项目名，context-path 为 <code>/</code></td></tr>
+<tr><td>数据库</td><td>MySQL 8，库名 <code>ruoyi</code>，utf8mb4；<code>sql/ry_*.sql</code> + <code>quartz.sql</code></td><td>可用 DBeaver / SQL 做「界面值 vs 库值」核对</td></tr>
+<tr><td>运行环境</td><td>JDK 21、Maven；认证 Shiro，ORM MyBatis</td><td>权限由 <code>@RequiresPermissions</code> 注解 + 菜单授权控制</td></tr>
+<tr><td>默认管理员</td><td><code>admin / admin123</code></td><td>登录及大部分管理操作的基准账号</td></tr>
+<tr><td>登录策略</td><td>验证码开启 <code>captchaEnabled: true</code>；密码错 <b>5 次锁定 10 分钟</b>（<code>maxRetryCount: 5</code>）</td><td>测锁定需单独账号或放在最后，避免锁死 admin</td></tr>
+</table>
+<h3>2.2 模块总览（依据真实 Controller 与权限标识）</h3>
+<p>系统由 <b>登录认证 + 系统管理 + 系统监控 + 系统工具</b> 四大功能区构成，共 19 个业务 Controller，权限点按 <code>模块:功能:操作</code> 命名（如 <code>system:user:add</code>）。第 5 节逐一分解为测试要点。</p>
+</div>
+
+<!-- 3 -->
+<h2 id="s3">3. 测试环境</h2>
+<div class="card">
+<table>
+<tr><th>类别</th><th>具体配置 / 工具</th><th>用途</th></tr>
+<tr><td>被测服务</td><td>本地 <code>RuoYiApplication</code> · <code>http://localhost</code></td><td>功能测试入口</td></tr>
+<tr><td>数据库</td><td>MySQL 8 · 库 <code>ruoyi</code> · 端口 3306</td><td>数据落库核对、造数、复原</td></tr>
+<tr><td>数据库工具</td><td>DBeaver（或 Navicat / mysql 命令行）</td><td>查表验证逻辑删除、唯一性、字典等</td></tr>
+<tr><td>接口工具</td><td>Postman（免费版）</td><td>接口级验证、越权直调接口</td></tr>
+<tr><td>缺陷/用例管理</td><td>《测试用例集》与《缺陷跟踪表》Excel（禅道可选）</td><td>用例与缺陷的记录、追溯、统计</td></tr>
+<tr><td>浏览器</td><td>Chrome / Edge</td><td>UI 功能执行、截图留证</td></tr>
+<tr><td>截图</td><td><code>Win + Shift + S</code> 框选 / <code>Win + PrtScn</code></td><td>缺陷证据、执行留痕</td></tr>
+</table>
+<div class="note"><b>环境约定：</b>每次执行前确认服务已启动、<code>ruoyi</code> 库已导入且 <code>sys_user</code> 有 admin 记录；测试数据统一用 <code>test_</code> 前缀，便于清理与识别，不录入任何真实个人信息。</div>
+</div>
+
+<!-- 4 -->
+<h2 id="s4">4. 测试策略与类型</h2>
+<div class="card">
+<h3>4.1 测试类型（做什么）</h3>
+<table>
+<tr><th>类型</th><th>在本项目中的落点</th><th>方法 / 工具</th></tr>
+<tr><td class="p0">功能测试（主）</td><td>全部模块的增删改查、表单校验、唯一性、权限收敛、状态流转、日志与监控</td><td>黑盒：等价类、边界值、判定表、场景法、错误推测法</td></tr>
+<tr><td class="p1">权限 / 安全基础测试</td><td>菜单收敛、按钮级权限、越权直输 URL、未授权接口直调、停用/锁定账号拦截</td><td>手工 + Postman + 多角色账号</td></tr>
+<tr><td class="p1">数据一致性核对</td><td>界面操作结果 vs 数据库记录（逻辑删除 del_flag、落库字段、导出数据）</td><td>DBeaver / SQL</td></tr>
+<tr><td class="p2">接口测试（辅助）</td><td><code>/login</code> 及核心 CRUD 接口的参数、返回码、异常入参</td><td>Postman</td></tr>
+<tr><td class="p3">易用性 / 界面（轻量）</td><td>提示文案准确性、分页、排序、必填标识、报错友好性</td><td>手工观察</td></tr>
+</table>
+<h3>4.2 不在本次范围（不做什么，及原因）</h3>
+<ul>
+<li><b>性能 / 压力 / 并发测试</b>：学习阶段以功能与流程闭环为目标，暂不做 JMeter 压测与指标调优。</li>
+<li><b>自动化与持续集成</b>：先夯实手工用例设计与缺陷管理基本功，自动化后置。</li>
+<li><b>兼容性 / 移动端 / 多浏览器矩阵</b>：仅在主浏览器验证核心流程，不做全矩阵覆盖。</li>
+<li><b>安全性渗透测试</b>（SQL 注入、XSS、越权绕过等深度攻击）：仅覆盖基础的权限隔离与未授权访问验证。</li>
+</ul>
+<h3>4.3 黑盒用例设计方法的使用原则</h3>
+<table>
+<tr><th>方法</th><th>适用情形</th><th>若依示例</th></tr>
+<tr><td>等价类划分</td><td>有明确取值范围/格式的输入</td><td>登录账号有效/无效类、邮箱格式、手机号格式</td></tr>
+<tr><td>边界值分析</td><td>存在最小/最大长度或数量限制</td><td>登录账号 2/20 位、密码 5/20 位、备注 500 字</td></tr>
+<tr><td>判定表</td><td>多条件组合决定不同结果</td><td>账号 existence × 密码正确性 × 停用状态 × 验证码 → 登录结果</td></tr>
+<tr><td>场景法</td><td>业务流程、状态迁移</td><td>新增→编辑→授权→登录→退出；密码错 5 次锁定→解锁</td></tr>
+<tr><td>错误推测法</td><td>依据经验补充易错点</td><td>前后空格、特殊字符、重复提交、删除后复用、分页末页删除</td></tr>
+</table>
+</div>
+
+<!-- 5 -->
+<h2 id="s5">5. 测试范围与模块分解（核心）</h2>
+<div class="card">
+<p>下表按真实模块逐一列出<b>功能点、权限标识、关键校验/业务规则、测试重点、优先级与拟覆盖用例数</b>。优先级：<span class="p0">P0</span> 核心必测（阻断级） · <span class="p1">P1</span> 主要功能 · <span class="p2">P2</span> 次要/边界 · <span class="p3">P3</span> 易用性建议。</p>
+
+<h3>5.1 登录认证与会话</h3>
+<table>
+<tr><th>模块 / 功能点</th><th>关键规则与提示文案（源码依据）</th><th>测试重点</th><th>优先级</th></tr>
+<tr><td>登录 <code>/login</code></td><td>验证码开启；账号或密码错 → <code>用户不存在/密码错误</code>；验证码错 → <code>验证码错误</code>；停用 → <code>用户已封禁，请联系管理员</code>；已删 → <code>对不起，您的账号已被删除</code>；成功 → <code>登录成功</code>跳首页</td><td>正确登录、空值、错码、大小写、超长、特殊字符、前后空格、停用/删除账号、刷新验证码、回车提交</td><td class="p0">P0</td></tr>
+<tr><td>密码错误锁定</td><td><code>maxRetryCount: 5</code>，第 5 次起提示 <code>密码输入错误{0}次，帐户锁定10分钟</code></td><td>连续错 5 次锁定、锁定期间正确密码也拒登、10 分钟后解锁（用独立测试账号）</td><td class="p1">P1</td></tr>
+<tr><td>退出 / 会话</td><td>退出提示 <code>退出成功</code>；会话失效提示 <code>请重新登录</code></td><td>退出后不可访问受保护页面、直接输内页 URL 被踢回登录、会话超时</td><td class="p1">P1</td></tr>
+<tr><td>注册 <code>/register</code></td><td><code>SysRegisterController</code>（若 <code>sys.account.registerUser</code> 开启）</td><td>先确认开关；开启则测账号唯一、密码规则、验证码、注册成功登录</td><td class="p2">P2</td></tr>
+<tr><td>验证码 <code>/captcha</code></td><td>数学/字符验证码，<code>validateCode maxlength:5</code></td><td>刷新更换、过期失效、大小写/空白处理</td><td class="p2">P2</td></tr>
+</table>
+
+<h3>5.2 系统管理（system）</h3>
+<table>
+<tr><th>模块（权限前缀）</th><th>权限点 / 关键规则</th><th>测试重点</th><th>优先级</th></tr>
+<tr><td>用户管理 <code>system:user</code></td><td>8 个权限点：list/view/add/edit/remove/export/import/resetPwd；新增校验：登录账号 2–20 位非数字开头且唯一（<code>用户已经存在</code>）、密码 5–20 位禁特殊字符、邮箱格式且唯一、手机号 11 位且唯一；<b>逻辑删除</b> <code>del_flag='2'</code></td><td>增删改查、唯一性（登录名/手机/邮箱）、编辑排除自身、必填与长度边界、停用后登录拦截、重置密码后旧密码失效、导入/导出、分页条件查询、删除后记录与复用</td><td class="p0">P0</td></tr>
+<tr><td>角色管理 <code>system:role</code></td><td>list/view/add/edit/remove/export + 角色菜单授权；<b>逻辑删除</b></td><td>增删改查、角色名/权限字符唯一、<b>分配菜单后用户菜单收敛</b>、越权 URL/接口拦截、按钮级权限、停用角色、导出</td><td class="p0">P0</td></tr>
+<tr><td>菜单管理 <code>system:menu</code></td><td>list/view/add/edit/remove；<b>物理删除</b>（<code>delete from sys_menu</code>）</td><td>菜单树层级、新增/编辑/删除、与角色授权联动、按钮/目录类型差异、排序、删除策略与用户/角色的对比</td><td class="p1">P1</td></tr>
+<tr><td>部门管理 <code>system:dept</code></td><td>10 个权限点；树形结构、上级部门、部门状态</td><td>树增删、上级部门选择、停用部门对用户的影响、部门名唯一、排序</td><td class="p1">P1</td></tr>
+<tr><td>岗位管理 <code>system:post</code></td><td>8 个权限点；岗位编码、名称、排序、状态</td><td>增删改查、岗位编码/名称唯一、停用、分页查询</td><td class="p2">P2</td></tr>
+<tr><td>字典管理 <code>system:dict</code></td><td>18 个权限点（类型 + 数据）；字典类型/数据键值</td><td>字典类型与字典数据增删改查、类型编码唯一、回显是否正确、导出</td><td class="p1">P1</td></tr>
+<tr><td>参数管理 <code>system:config</code></td><td>9 个权限点；参数键名唯一、系统内置参数不可删</td><td>增删改查、键名唯一、内置参数删除拦截、参数值生效（如初始密码）</td><td class="p2">P2</td></tr>
+<tr><td>通知公告 <code>system:notice</code></td><td>9 个权限点；标题、类型、内容、状态</td><td>增删改查、必填与长度、发布/草稿状态、分页查询</td><td class="p2">P2</td></tr>
+<tr><td>个人中心 <code>system:user/profile</code></td><td>基本资料、修改密码、头像</td><td>改资料、改密码（旧密码校验、两次新密码一致）、退出重登用新密码</td><td class="p1">P1</td></tr>
+</table>
+
+<h3>5.3 系统监控（monitor）</h3>
+<table>
+<tr><th>模块</th><th>测试重点</th><th>优先级</th></tr>
+<tr><td>在线用户 <code>monitor/online</code></td><td>列表展示当前会话、强退某用户后其被踢下线、强退后重新登录</td><td class="p2">P2</td></tr>
+<tr><td>操作日志 <code>monitor/operlog</code></td><td>增删改操作是否记录日志（操作人/模块/IP/时间/结果）、查询、删除、导出、清空</td><td class="p1">P1</td></tr>
+<tr><td>登录日志 <code>monitor/logininfor</code></td><td>成功/失败登录是否记入（含 IP、状态、提示）、查询、删除、导出</td><td class="p1">P1</td></tr>
+<tr><td>服务/缓存/数据监控</td><td><code>monitor/server</code>、<code>monitor/cache</code>、<code>monitor/data</code>：页面能正常打开展示 CPU/内存/缓存/连接池信息，无报错</td><td class="p3">P3</td></tr>
+</table>
+
+<h3>5.4 系统工具（tool）</h3>
+<table>
+<tr><th>模块</th><th>测试重点</th><th>优先级</th></tr>
+<tr><td>代码生成 <code>tool/gen</code></td><td>导入表、生成预览、生成代码（学习项目可只读验证列表与预览，不建议真生成污染源码）</td><td class="p3">P3</td></tr>
+<tr><td>表单构建 <code>tool/build</code></td><td>拖拽控件、预览表单能打开且无 JS 报错</td><td class="p3">P3</td></tr>
+<tr><td>系统接口 <code>tool/swagger</code></td><td>Swagger 页面可访问、接口文档可读（受权限控制）</td><td class="p3">P3</td></tr>
+</table>
+
+<div class="ok"><b>范围收敛提示：</b>时间有限时优先完成 <b>P0（登录 + 用户管理 + 角色权限）</b> 与 <b>P1（菜单/部门/字典/日志/个人中心）</b>，即可构成一份逻辑闭环、有说服力的交付包；P2/P3 作为覆盖度补充。核心 3 模块已足够产出 40+ 条高质量用例与可提报缺陷。</div>
+</div>
+
+<!-- 6 -->
+<h2 id="s6">6. 测试用例设计规范</h2>
+<div class="card">
+<h3>6.1 编号规则（按模块分类，废弃旧编号）</h3>
+<p>采用 <code>TC-模块-三位序号</code>，与第 5 节模块一一对应，便于追溯与筛选。此前零散的 <code>TC-001~028</code> 旧用例<b>全部作废</b>，自本计划起按新规则重建：</p>
+<pre>TC-LOGIN-001   登录认证与会话
+TC-USER-001    用户管理
+TC-ROLE-001    角色管理
+TC-MENU-001    菜单管理
+TC-DEPT-001    部门管理 / TC-POST-001 岗位 / TC-DICT-001 字典
+TC-CONFIG-001  参数 / TC-NOTICE-001 公告 / TC-PROFILE-001 个人中心
+TC-MONITOR-001 系统监控 / TC-TOOL-001 系统工具</pre>
+<h3>6.2 标准字段（10 列，与《测试用例集》一致）</h3>
+<table>
+<tr><th>字段</th><th>填写要求</th></tr>
+<tr><td>用例编号</td><td>按 6.1 规则，全局唯一</td></tr>
+<tr><td>所属模块</td><td>对应第 5 节模块名，如「系统管理-用户管理」</td></tr>
+<tr><td>用例标题</td><td>一句话说清「在哪 + 做什么 + 校验什么」，可判定</td></tr>
+<tr><td>前置条件</td><td>执行前必须成立的环境/数据前提（服务已启动、账号状态、已有测试数据）；<b>不写操作步骤</b></td></tr>
+<tr><td>测试步骤</td><td>1、2、3 分步，别人照着能复现</td></tr>
+<tr><td>测试数据</td><td>具体输入值，统一 <code>test_</code> 前缀模拟数据</td></tr>
+<tr><td>预期结果</td><td><b>必须有依据</b>（界面提示原文 / 需求规则 / 源码逻辑），可判定；严禁「正常」「无误」「应该没问题」</td></tr>
+<tr><td>实际结果</td><td>执行后据实填写，不得把预期抄进实际</td></tr>
+<tr><td>执行结果</td><td>Pass / Fail / Block / 未执行 / 待复测（下拉）</td></tr>
+<tr><td>关联缺陷编号</td><td>Fail 时填对应 BUG-xxx，形成用例→缺陷追溯</td></tr>
+</table>
+<h3>6.3 质量三条红线</h3>
+<div class="note"><b>① 预期可判定：</b>依据本计划附录 A 的真实文案/规则写，不凭感觉。<b>② 前置≠步骤：</b>「浏览器已打开、输入网址」是步骤，不是前置。<b>③ 设计预期≠缺陷：</b>先确认若依设计（如逻辑删除、权限注解），再判 Fail，避免误报。</div>
+</div>
+
+<!-- 7 -->
+<h2 id="s7">7. 缺陷管理规范</h2>
+<div class="card">
+<h3>7.1 缺陷单标准字段</h3>
+<p>缺陷编号 / 所属模块 / 关联用例编号 / 缺陷标题 / 严重程度 / 优先级 / 前置条件 / 复现步骤 / 预期结果 / 实际结果 / 缺陷状态 / 发现人·日期 / 指派人 / 附件截图 / 备注·原因分析。</p>
+<h3>7.2 严重级别与优先级</h3>
+<table>
+<tr><th>严重级别 Severity</th><th>判定</th><th>优先级 Priority</th><th>修复顺序</th></tr>
+<tr><td class="p0">致命</td><td>系统崩溃、数据丢失、核心功能不可用、越权漏洞</td><td>P0</td><td>立即修，阻断交付</td></tr>
+<tr><td class="p1">严重</td><td>主要功能错误、校验失效、提示严重不符</td><td>P1</td><td>本轮必修</td></tr>
+<tr><td class="p2">一般</td><td>次要功能或边界问题、偶发体验缺陷</td><td>P2</td><td>排期修</td></tr>
+<tr><td class="p3">建议 / 轻微</td><td>文案、排版、易用性优化</td><td>P3</td><td>有空再修</td></tr>
+</table>
+<p class="mut">严重度看技术影响，优先级看业务紧迫度，两者不总一致；越权类问题即使难复现也应定高优先级。</p>
+<h3>7.3 缺陷状态流转</h3>
+<pre>新建 → 确认/分配 → 修复 → 复测(验证) → 关闭
+        ├─ 已拒绝(非缺陷/设计如此) → 关闭
+        ├─ 复测未通过 → 重开 → 回到修复
+        └─ 延期(暂不修) → 挂起</pre>
+<h3>7.4 判定红线与截图规范</h3>
+<div class="warn"><b>设计 ≠ 缺陷（务必先核对）：</b>用户/角色删除后数据库仍有记录但 <code>del_flag='2'</code>，是<b>逻辑删除设计预期</b>，应判「已拒绝(非缺陷)」并附源码依据（<code>SysUserMapper.xml</code> / <code>SysRoleMapper.xml</code>）；菜单管理为物理删除。把设计预期提为 Bug，面试中会暴露对逻辑删除概念不熟。<b>真缺陷只来自稳定可复现的「预期 ≠ 实际」</b>，宁可如实写「未发现缺陷 + 误报核查记录」，不硬凑数量。</div>
+<p><b>截图：</b><code>Win+Shift+S</code> 带地址栏与完整页面；一个缺陷配一组（前置状态 → 触发操作 → 页面结果 → 数据库核对）；红框标注关键处、不遮关键信息；命名 <code>BUG-xxx_模块_简述.png</code>，与缺陷表编号一致；测试数据用 <code>test_</code>，不截真实隐私。</p>
+</div>
+
+<!-- 8 -->
+<h2 id="s8">8. 准入与准出标准</h2>
+<div class="card">
+<table>
+<tr><th>阶段</th><th>标准</th></tr>
+<tr><td class="t">测试准入（开始执行）</td><td>① 若依服务可正常启动并登录；② <code>ruoyi</code> 库导入完成、表与 admin 记录齐全；③ DBeaver 可连库；④ 本测试计划已确认、用例集已按模块编号评审完毕；⑤ 测试账号与模拟数据就绪。</td></tr>
+<tr><td class="t">暂停 / 继续</td><td>服务不可用、数据库被污染、admin 被锁定等阻塞时暂停，环境恢复后从断点继续；阻塞用例标 <code>Block</code> 并登记原因。</td></tr>
+<tr><td class="t">用例通过率口径</td><td>通过率 = Pass ÷ 已执行（不含未执行/Block/待复测）；执行率 = 已执行 ÷ 用例总数；缺陷按严重级别与状态分布统计。</td></tr>
+<tr><td class="t">交付准出（可出报告）</td><td>① P0 用例 100% 执行且核心流程全部通过（或遗留缺陷有明确结论）；② P1 用例执行率 ≥ 95%；③ 所有 Fail 均已判定「真缺陷提单」或「非缺陷关闭」，无悬而未决项；④ 三件套（用例集/缺陷表/测试报告）齐全、编号与追溯一致；⑤ 全部产出标注「自建环境/模拟数据/学习项目」。</td></tr>
+</table>
+</div>
+
+<!-- 9 -->
+<h2 id="s9">9. 测试进度与里程碑</h2>
+<div class="card">
+<p>与「软件测试 15 天学习计划（12/29 → 1/12）」对齐，本计划自 <b>Day 3</b> 起正式按模块驱动执行：</p>
+<table>
+<tr><th>阶段</th><th>日程</th><th>主要活动</th><th>产出 / 里程碑</th></tr>
+<tr><td>计划定稿</td><td>Day 3 上午</td><td>确认本测试计划、模块范围与编号规则；旧用例作废</td><td>本测试计划 v1.0</td></tr>
+<tr><td>用例设计①</td><td>Day 3 下午–晚上</td><td>等价类 + 边界值：登录、用户管理</td><td>TC-LOGIN / TC-USER 草案</td></tr>
+<tr><td>用例设计②</td><td>Day 4</td><td>判定表 + 场景法：角色权限、菜单、主流程；汇总</td><td>《测试用例集》40+ 条</td></tr>
+<tr><td>执行与记录</td><td>Day 5</td><td>按用例逐条执行，核对「预期 vs 实际」，区分真缺陷/误报并截图</td><td>执行记录 + 缺陷线索</td></tr>
+<tr><td>缺陷管理</td><td>Day 6</td><td>按 7.x 规范提报缺陷、核对源码排除设计预期</td><td>《缺陷跟踪表》</td></tr>
+<tr><td>接口 / 权限专项</td><td>Day 7</td><td>Postman 接口与越权直调、数据一致性 SQL 核对</td><td>接口与权限验证记录</td></tr>
+<tr><td>回归与补充</td><td>Day 8</td><td>回归、补测 P2/P3 模块（部门/字典/日志/公告等）</td><td>回归结果、覆盖度收敛</td></tr>
+<tr><td>报告与复盘</td><td>Day 9–10</td><td>统计执行率/通过率/缺陷分布，撰写结论与风险</td><td>《测试报告》· 交付包闭环</td></tr>
+</table>
+</div>
+
+<!-- 10 -->
+<h2 id="s10">10. 风险与应对</h2>
+<div class="card">
+<table>
+<tr><th>风险</th><th>影响</th><th>应对</th></tr>
+<tr><td>密码错 5 次锁定 admin 10 分钟</td><td>阻塞后续全部用例</td><td>锁定/密码暴力类测试用独立测试账号，或放最后执行；被锁则等待解锁或重启前重置库中重试次数</td></tr>
+<tr><td>停用/删除测试账号影响其他用例</td><td>用例间相互污染</td><td>每个用例写清前置与数据，停用账号用专用 <code>test_block</code>，测完恢复</td></tr>
+<tr><td>把逻辑删除、权限注解等设计预期误判为 Bug</td><td>缺陷表失真、面试露怯</td><td>提单前先对照附录 A 与源码，无法判定则标「待核对」而非直接 Fail</td></tr>
+<tr><td>测试数据累积导致列表脏乱、分页异常</td><td>影响查询/分页断言</td><td>统一 <code>test_</code> 前缀，阶段结束按前缀清理；断言基于条件查询而非绝对条数</td></tr>
+<tr><td>端口 80 被占 / 数据库连接失败</td><td>环境不可用</td><td>改 <code>server.port: 8080</code>；核对 <code>application-druid.yml</code> 密码与库导入，恢复后再执行</td></tr>
+<tr><td>时间不足导致模块铺太开</td><td>核心模块测不深</td><td>按第 5 节优先级收敛，先 P0/P1 做深做透，P2/P3 按余力补</td></tr>
+</table>
+</div>
+
+<!-- 11 -->
+<h2 id="s11">11. 交付物清单</h2>
+<div class="card">
+<table>
+<tr><th>序号</th><th>交付物</th><th>内容</th><th>状态</th></tr>
+<tr><td>01</td><td><b>测试计划</b>（本文档）</td><td>范围、策略、模块分解、规范、准入准出、排期、风险</td><td class="t">本版交付</td></tr>
+<tr><td>02</td><td><b>测试用例集</b></td><td>按 TC-模块-序号 编号，40+ 条，10 字段齐全、预期可判定</td><td>Day 3–4 产出</td></tr>
+<tr><td>03</td><td><b>缺陷跟踪表</b></td><td>缺陷单 15 字段，含状态流转、源码依据、截图命名</td><td>Day 5–6 产出</td></tr>
+<tr><td>04</td><td><b>测试报告</b></td><td>执行统计、缺陷分布、结论与遗留风险</td><td>Day 9–10 产出</td></tr>
+<tr><td>—</td><td>README.md</td><td>标注「自建环境/模拟数据/学习项目」及环境、账号、工具说明</td><td>随交付包</td></tr>
+</table>
+<div class="note"><b>版本与变更：</b>本计划 v1.0 取代此前零散用例口径；模块范围、校验规则与提示文案均核对自本地 <code>C:\Project\RuoYi-master</code>（v4.8.4）源码。若后续实测发现与计划依据不符，以本计划 7.4 条「先核对设计、再判缺陷」原则处理，并更新附录。</div>
+</div>
+
+<!-- 附录 A -->
+<h2 id="sA">附录 A · 真实校验规则与提示文案速查（用例预期依据）</h2>
+<div class="card">
+<h3>A.1 登录与系统提示文案（<code>static/i18n/messages.properties</code>）</h3>
+<table>
+<tr><th>场景</th><th>提示原文</th></tr>
+<tr><td>验证码错误</td><td><code>验证码错误</code></td></tr>
+<tr><td>账号不存在 / 密码错误</td><td><code>用户不存在/密码错误</code></td></tr>
+<tr><td>账号被停用</td><td><code>用户已封禁，请联系管理员</code></td></tr>
+<tr><td>账号被删除</td><td><code>对不起，您的账号已被删除</code></td></tr>
+<tr><td>密码连错达上限</td><td><code>密码输入错误{0}次，帐户锁定10分钟</code>（{0}=5）</td></tr>
+<tr><td>登录成功 / 退出成功</td><td><code>登录成功</code> / <code>退出成功</code></td></tr>
+<tr><td>密码规则 / 账号规则</td><td><code>* 5-50个字符</code> / <code>* 2到20个汉字、字母、数字或下划线组成，且必须以非数字开头</code></td></tr>
+</table>
+<h3>A.2 新增用户表单校验（<code>templates/system/user/add.html</code>）</h3>
+<table>
+<tr><th>字段</th><th>前端校验</th><th>查重提示</th></tr>
+<tr><td>用户名称 <code>userName</code></td><td>必填，<code>maxlength:30</code></td><td>—</td></tr>
+<tr><td>登录账号 <code>loginName</code></td><td>必填，<code>minlength:2, maxlength:20</code>（HTML maxlength 30）</td><td><code>用户已经存在</code>（checkLoginNameUnique）</td></tr>
+<tr><td>登录密码 <code>password</code></td><td>必填，<code>minlength:5, maxlength:20, specialSign:true</code>（禁特殊字符）</td><td>—</td></tr>
+<tr><td>邮箱 <code>email</code></td><td><code>email:true, maxlength:50</code></td><td><code>Email已经存在</code>（checkEmailUnique）</td></tr>
+<tr><td>手机号 <code>phonenumber</code></td><td><code>isPhone:true, maxlength:11</code></td><td><code>手机号码已经存在</code>（checkPhoneUnique）</td></tr>
+<tr><td>备注 <code>remark</code></td><td><code>maxlength:500</code></td><td>—</td></tr>
+</table>
+<h3>A.3 关键设计预期（判缺陷前必查）</h3>
+<ul>
+<li><b>删除策略：</b><code>sys_user</code>、<code>sys_role</code> 逻辑删除（<code>update ... set del_flag='2'</code>），记录保留、页面不显示；<code>sys_menu</code> 物理删除（<code>delete from sys_menu</code>）。</li>
+<li><b>唯一性校验：</b>SQL 条件均带 <code>del_flag='0'</code>，故逻辑删除后的登录名/手机号可被复用。</li>
+<li><b>权限收敛：</b>菜单显示（前端）+ <code>@PreAuthorize("@ss.hasPermi('...')")</code>（后端拦 URL/接口），两层都成立才算通过。</li>
+<li><b>登录页 vs 新增页：</b>登录页账号/密码框<b>无前端长度限制</b>（仅验证码 <code>maxlength:5</code>），超长/空走后端文案；长度边界是新增用户页的规则，不可混用。</li>
+</ul>
+</div>
+
+<div class="foot">若依管理系统测试计划 v1.0 · 自建环境 / 模拟数据 / 学习项目 · 所有事实依据核对自本地 RuoYi v4.8.4 源码（pom.xml / application.yml / messages.properties / add.html / login.html / SysUser.java / Mapper XML / Controller 权限注解）。配套：软件测试 15 天计划、Day3-操作卡、测试用例集、缺陷跟踪表、测试报告。</div>
+
+</div>
+</body>
+</html>

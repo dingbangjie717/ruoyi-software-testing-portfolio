@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丁帮杰 · 软件测试简历</title>
+<style>
+@page{size:A4;margin:10mm 12mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e9edf2;color:#1f2733;font-family:"Microsoft YaHei","Segoe UI",sans-serif;font-size:11px;line-height:1.58}
+.toolbar{max-width:210mm;margin:14px auto 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#4b5563}
+.toolbar button{background:#1e5f9e;color:#fff;border:none;border-radius:6px;padding:7px 16px;font-size:12px;cursor:pointer}
+.page{width:210mm;min-height:297mm;margin:0 auto 24px;background:#fff;padding:10mm 12mm;box-shadow:0 4px 24px rgba(0,0,0,.12)}
+.name-row{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #1e5f9e;padding-bottom:7px;flex-wrap:wrap;gap:6px}
+.name{font-size:24px;font-weight:700;letter-spacing:2px;color:#142a44}
+.intent{font-size:11.5px;color:#1e5f9e;font-weight:600}
+.contact{margin-top:6px;font-size:9.6px;color:#4b5563;display:flex;flex-wrap:wrap;gap:4px 14px}
+.contact b{color:#1f2733;font-weight:600}
+h2{font-size:12.2px;font-weight:700;color:#1e5f9e;letter-spacing:.5px;margin:14px 0 7px;padding-left:8px;border-left:3px solid #1e5f9e}
+.sec{margin-bottom:2px}
+p{margin-bottom:3px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row .t{font-weight:700;color:#142a44;font-size:10.6px}
+.row .d{color:#6b7280;font-size:9.4px;white-space:nowrap}
+.sub{color:#6b7280;font-size:9.3px}
+ul{margin:3px 0 4px 15px}
+li{margin-bottom:2.5px}
+.skill-table{width:100%;border-collapse:collapse;font-size:9.8px}
+.skill-table td{vertical-align:top;padding:2.5px 6px 2.5px 0}
+.skill-table td.k{width:96px;font-weight:700;color:#142a44;white-space:nowrap}
+.tag{display:inline-block;font-size:8.6px;color:#1e5f9e;background:#eef4fb;border:1px solid #cfe0f2;border-radius:3px;padding:0 5px;margin-left:5px;vertical-align:middle}
+.disc{font-size:8.8px;color:#92400e;background:#fffbeb;border-left:2px solid #f59e0b;padding:2px 7px;margin:4px 0 5px}
+.foot{margin-top:9px;padding-top:5px;border-top:1px solid #e5e7eb;font-size:8.6px;color:#9ca3af;text-align:center}
+@media print{
+  body{background:#fff;font-size:10px}
+  .toolbar{display:none}
+  .page{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="toolbar"><span>一页 A4 · 打印或另存为 PDF 即可投递</span><button onclick="window.print()">打印 / 导出 PDF</button></div>
+<div class="page">
+
+  <div class="name-row">
+    <div class="name">丁帮杰</div>
+    <div class="intent">求职意向：初级软件测试 / 功能测试（郑州 · 5–8K）</div>
+  </div>
+  <div class="contact">
+    <span>电话：<b>18573173263</b></span>
+    <span>邮箱：<b>dingbangjie717@163.com</b></span>
+    <span>男 · 26 岁</span>
+    <span>已离职 · 随时到岗</span>
+    <span>计算机科学与技术本科</span>
+  </div>
+
+  <h2>个人概述</h2>
+  <div class="sec">
+    <p>计算机本科，8 个月企业微信一线客服经验，习惯准确记录问题场景与报错、按规范分类跟进并闭环，具备可迁移到缺陷记录与复现的严谨作风；毕业过渡期自学 Java / MySQL 基础，现以自建若依后台管理系统完整走过「计划—用例—执行—缺陷—接口—报告」测试全流程，产出可打开演示的测试交付包。踏实稳定、愿意从基础功能测试做起，长期深耕。</p>
+  </div>
+
+  <h2>专业技能</h2>
+  <div class="sec">
+    <table class="skill-table">
+      <tr><td class="k">测试流程与方法</td><td>熟悉软件测试基本流程（需求/计划 → 用例设计 → 执行 → 缺陷跟踪 → 回归 → 报告）；掌握等价类划分、边界值、判定表、场景法、错误推测等黑盒方法，能独立编写功能用例与冒烟用例<span class="tag">自建项目 61 功能 + 20 冒烟</span></td></tr>
+      <tr><td class="k">缺陷管理</td><td>熟悉缺陷生命周期、严重度与优先级判定、复现步骤与截图留痕；能对照需求与后端校验源码先排误报、再定性提单<span class="tag">3 条 Fail 核查出 1 真缺陷 + 2 非缺陷</span></td></tr>
+      <tr><td class="k">数据库与核对</td><td>MySQL 基础 SELECT / WHERE / JOIN / COUNT，能造数并做「界面值 vs 库值」一致性核对，理解逻辑删除与物理删除的预期差异</td></tr>
+      <tr><td class="k">接口与工具</td><td>Postman 接口调试与断言基础（14 条接口用例）；了解 HTTP、Shiro Session + Cookie 鉴权与响应码判定；禅道缺陷管理基础；Excel（函数、数据透视表）、Word</td></tr>
+      <tr><td class="k">编程与边界</td><td>基础（自学）：Java 基础语法与 CRUD，可阅读后端校验逻辑辅助核定用例预期；<b>自动化框架 / 性能 / CI 暂未系统学习</b>，按岗位需要再补强</td></tr>
+    </table>
+  </div>
+
+  <h2>个人练习项目 <span class="sub" style="font-weight:400">（自建环境 · 模拟数据 · 学习项目，非公司真实项目）</span></h2>
+  <div class="sec">
+    <div class="row"><span class="t">若依后台管理系统 · 功能测试全流程</span><span class="d">2026.12 – 2027.01</span></div>
+    <div class="disc">说明：本地自建被测环境、模拟业务数据、独立设计与执行，用于检验测试基础能力；所有结论可回溯至具体用例与源码依据。</div>
+    <ul>
+      <li><b>环境与范围</b>：本地搭建 RuoYi v4.8.4 不分离版（MySQL 8 + Java 21 + Maven，Thymeleaf 内嵌前端），依据正式《测试计划》明确 19 个 Controller、P0–P3 优先级与准出标准，编号规范 <code>TC-模块-序号</code>。</li>
+      <li><b>用例设计</b>：编写 61 条功能用例（P0 23 / P1 29 / P2 9，覆盖登录、用户、角色、菜单、部门、岗位、字典、参数、公告、个人中心、监控 11 个模块）、20 条冒烟用例、14 条 Postman 接口用例（含请求头、参数、预期响应与 Tests 断言），预期均对照页面提示与后端校验代码核定。</li>
+      <li><b>执行与缺陷定性</b>：61 条功能用例执行率 100%，<b>60 Pass / 1 Fail，通过率 98.4%（有条件通过）</b>；对 3 条初始 Fail 逐条对照源码排误报，定位 1 条真实缺陷（新增字典类型落库后前端弹出 NPE，已登记 BUG-001 待修复回归），另 2 条为用例预期写错，修正后复判 Pass。</li>
+      <li><b>交付与沉淀</b>：输出测试计划、冒烟计划、测试用例集、缺陷跟踪表、测试报告 5 件套及 15 天学习操作卡，编号与统计闭环一致；整理为可浏览的作品集交付包，已开源至 GitHub（github.com/dingbangjie717/ruoyi-software-testing-portfolio），面试可当场演示讲解。</li>
+    </ul>
+  </div>
+
+  <h2>工作经历</h2>
+  <div class="sec">
+    <div class="row"><span class="t">悟空出行 · 企业微信客服</span><span class="d">2025.07 – 2026.03</span></div>
+    <ul>
+      <li>经企业微信在线受理租车 App 用户咨询与异常反馈（下单、取还车、押金、支付、退款等），准确理解诉求、耐心沟通并安抚情绪，按流程跟进到闭环反馈。</li>
+      <li>准确记录问题场景、报错与关键信息，按规范分类、填写服务记录与交接，保证描述清晰、可追溯；遇到规则边界或表述不清主动反馈确认，配合运营侧核对推进。</li>
+    </ul>
+  </div>
+
+  <h2>过渡期与技能补强</h2>
+  <div class="sec">
+    <div class="row"><span class="t">毕业过渡与自学</span><span class="d">2023.06 – 2025.06</span></div>
+    <p class="sub">毕业后未直接从事计算机对口岗位，以自学 Java、MySQL 为主，期间以短期工作过渡。</p>
+    <div class="row" style="margin-top:3px"><span class="t">方向调整与测试技能补强</span><span class="d">2026.04 – 至今</span></div>
+    <p class="sub">明确求职软件测试方向，系统补强测试流程与黑盒用例设计，通过自建若依练习积累可演示的交付成果，调整状态随时到岗。</p>
+  </div>
+
+  <h2>教育背景</h2>
+  <div class="sec">
+    <div class="row"><span class="t">河南工业大学 · 计算机科学与技术（本科）</span><span class="d">2019.09 – 2023.06</span></div>
+  </div>
+
+  <div class="foot">本简历内容均基于真实经历与自建练习，无虚构工作履历或未核实数据</div>
+</div>
+</body>
+</html>

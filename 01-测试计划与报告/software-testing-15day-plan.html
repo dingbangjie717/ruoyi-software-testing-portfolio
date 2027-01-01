@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件测试半个月学习与准备计划 · 郑州初级功能测试</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:36px 18px 70px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+h2{font-size:17px;font-weight:600;margin:36px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+h4{font-size:14px;font-weight:600;margin:14px 0 6px;color:var(--blue)}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:18px 22px;margin-bottom:16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:16px;font-weight:600;margin:4px 0 6px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.rule{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:13px 18px;margin-bottom:12px}
+.rule b{color:var(--amber)}
+.rule.crit{border-left-color:var(--red)}.rule.crit b{color:var(--red)}
+.rule.ok{border-left-color:var(--teal)}.rule.ok b{color:var(--teal)}
+.rule.info{border-left-color:var(--blue)}.rule.info b{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:16px}
+.day .dh{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.day .dnum{background:var(--blue);color:#14161a;font-weight:700;font-size:13px;border-radius:7px;padding:2px 10px;letter-spacing:.5px}
+.day .dtitle{font-size:16px;font-weight:600}
+.day .dtime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.day .dgoal{color:var(--blue);font-size:13.5px;margin-bottom:10px}
+.day .slot{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.8px}
+.day .slot .t{color:var(--amber);font-weight:600}
+.day .acc{background:rgba(93,202,165,.07);border-left:3px solid var(--teal);border-radius:6px;padding:9px 14px;margin-top:10px;font-size:13.5px}
+.day .acc b{color:var(--teal)}
+.day .ref{color:var(--muted);font-size:12.5px;margin-top:8px}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-right:6px}
+.tag.hi{color:var(--teal);border-color:var(--teal)}
+.tag.warn{color:var(--red);border-color:var(--red)}
+.tag.mid{color:var(--amber);border-color:var(--amber)}
+.note{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td.num{color:var(--teal);font-weight:600;white-space:nowrap}
+td.bad{color:var(--red)}
+ul,ol{margin:6px 0 10px 22px}li{margin-bottom:5px}
+code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:13px;color:var(--amber)}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.formula{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0;font-size:14px}
+.formula .step{display:inline-block;background:rgba(122,165,224,.13);color:var(--blue);border-radius:5px;padding:2px 9px;font-weight:600;margin:0 4px 4px 0;font-size:13px}
+.say{background:rgba(93,202,165,.07);border-left:3px solid var(--teal);border-radius:6px;padding:9px 14px;margin:6px 0;color:var(--text);font-size:13.6px}
+.say b{color:var(--teal)}
+.dont{background:rgba(232,139,139,.06);border-left:3px solid var(--red);border-radius:6px;padding:7px 14px;color:var(--muted);font-size:13px;margin:6px 0}
+.dont b{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.day .slot{grid-template-columns:1fr;gap:2px}.day .dtime{margin-left:0}}
+.chk{list-style:none;margin-left:0}
+.chk li{padding-left:22px;position:relative}
+.chk li:before{content:"□";position:absolute;left:0;color:var(--blue)}
+.deliver{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:13px}
+.deliver b{color:var(--teal)}
+.bar{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>软件测试 · 半个月学习与准备计划</h1>
+<div class="sub">丁帮杰 · 现居郑州 · 2026-12-29 至 2027-01-12（15 天）· 意向锁定「初级软件测试 / 功能测试」· 全程不投递，只学习与做准备</div>
+
+<div class="lead">
+  <div class="k">这半个月的目标（一句话）</div>
+  <div class="v">把简历里「测试基础（在学补强中）」补成能当场演示、能拿成品说话的真本事。</div>
+  <div class="d">只用<b>一套自建练手系统</b>串起功能测试全流程：需求梳理 → 用例设计 → 执行与提缺陷 → 回归 → 接口测试 → 测试报告，产出一份可打开的《测试交付包》。简历真实锚点不变（本科 + 悟空 8 个月企微客服 + 自学 Java/MySQL），这份交付包是<b>自建环境 / 模拟数据 / 学习项目</b>，不是公司真实经历——但它能证明你「懂流程、会写用例、会提缺陷、会核对数据」，正好把空窗期转成有据可查的作品。</div>
+</div>
+
+<div class="rule info">
+<b>与前面所有计划的衔接：</b>本计划是你多次调整后的<b>最终收束</b>——不再并行实施/运维/运营/客服，只做软件测试一条线；此前所有分岗简历、打招呼语、关键词、口径卡里涉及其他方向的部分一律不再用。空窗期 / 稳定性面试口径沿用已定稿的 <code>interview-gap-scripts-pivot.html</code>（真实、不外推责任），本计划只在 Day 15 补上「测试岗专业题的真实水平答法」。<b>这 15 天不投简历、不约面</b>，投递开关留给你；计划结束后距除夕（2/5）还有约 3 周，可作二轮巩固或开投缓冲，不在本计划内。
+</div>
+
+<h2>一、先划边界：学什么、不学什么</h2>
+<p>紧扣郑州初级功能测试的真实门槛（本科 / 经验不限，标称 7–10K 但多叠加自动化或工具要求，功能测试入门实际谈薪按 5–8K 更稳；考测试流程、黑盒用例、缺陷记录、MySQL 数据核对、细心与沟通）。半个月只做「门槛内 + 面试会被追问 + 上手要用」的部分，宁可窄而扎实。</p>
+<div class="grid2">
+<div class="card">
+<h3>要补到「能演示」</h3>
+<ul>
+<li><b>测试流程与概念：</b>软件测试生命周期、黑盒/白盒、功能/接口测试区别、缺陷生命周期与严重级别</li>
+<li><b>用例设计四法：</b>等价类划分、边界值分析、判定表、场景法</li>
+<li><b>缺陷管理：</b>禅道（或等价缺陷表）提单、复现步骤、状态流转、回归验证</li>
+<li><b>MySQL：</b>增删改查、<code>WHERE/JOIN/聚合/排序</code>、导入导出 —— 用于造数与结果核对</li>
+<li><b>接口测试：</b>Postman 基础、HTTP 方法/状态码/JSON、环境变量、简单断言</li>
+<li><b>交付物：</b>测试用例集 + 缺陷报告 + 测试报告（三件套）</li>
+</ul>
+</div>
+<div class="card">
+<h3>明确不学（半个月不碰）</h3>
+<ul>
+<li><b>自动化框架：</b>Selenium / Playwright / Appium / pytest 自动化脚本</li>
+<li><b>性能与压测：</b>JMeter 深入、LoadRunner、性能指标调优</li>
+<li><b>持续集成：</b>Jenkins、GitLab CI、接口自动化平台</li>
+<li><b>编程深挖：</b>Java 进阶、算法刷题、微服务 / Redis / MQ</li>
+<li><b>其他方向：</b>实施、运维、Linux 部署、ERP/MES 业务、运营</li>
+</ul>
+<p class="note" style="margin-top:10px">理由：初级功能测试岗不考这些，半个月硬塞只会稀释主线、且每一样都学不透，面试反被追问穿帮。自动化框架留到入职后 1–3 个月再补。</p>
+</div>
+</div>
+
+<div class="rule ok">
+<b>唯一练手环境（已定：不分离版若依 RuoYi v4.8.4）：</b><br>
+<b>不分离版若依 RuoYi</b>：开源 Java 后台，自带登录/用户/角色/菜单/字典/日志等完整 CRUD，功能丰富、最贴近真实企业系统，测起来有料。<b>前端页面（Thymeleaf 模板）内嵌在后端，缓存用 Ehcache</b>，只需启动一个 <code>RuoYiApplication</code>、访问 <code>http://localhost</code>（端口 80），<b>不需要 Redis、不需要 Node/npm、不需要单独前端</b>。启动前置：JDK 17+（Java 21 可直接用，源码在 <code>C:\Project\RuoYi-master</code>）+ Maven + MySQL 8。<br>
+<span class="note">所有练习产出统一在文件头/首页标注「自建环境 · 模拟数据 · 学习项目，非公司真实项目」。逐条操作见 <code>Day1-操作卡.html</code> / <code>Day1-操作卡.txt</code>。</span>
+</div>
+
+<h2>二、每日节奏与总配比</h2>
+<table>
+<tr><th>项</th><th>安排</th></tr>
+<tr><td>周期</td><td>15 天（2026-12-29 → 2027-01-12）；元旦与周末可按自身节奏弹性顺延，<b>以「动手跑通」计完成，不卡日历天</b></td></tr>
+<tr><td>每日时长</td><td>3–4 小时，拆成上午 / 下午 / 晚上三段；状态好可加到 5h，不追求硬撑</td></tr>
+<tr><td>配比</td><td>测试理论与方法 30% · 动手实操（用例/执行/缺陷/接口）45% · 交付物与作品 15% · 面试口径 10%</td></tr>
+<tr><td>完成判据</td><td>每一项都能「打开给我看 / 当场说清怎么来的」，而不是「看过视频 / 收藏了资料」</td></tr>
+</table>
+<div class="bar"><i style="width:30%;background:var(--blue)"></i><i style="width:45%;background:var(--teal);margin-left:0"></i></div>
+<p class="note">一条主线贯穿：<b>一套系统 → 一份用例集 → 一批缺陷 → 一份测试报告</b>，环环相扣，面试时能完整讲一遍「我怎么从零测完一个系统」。</p>
+
+<h2>三、15 天逐日执行表</h2>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 1</span><span class="dtitle">定盘 + 环境就绪</span><span class="dtime">12/29 周二</span></div>
+<div class="dgoal">目标：把练手系统跑起来，今天结束能打开、能登录、能造数据。</div>
+<div class="slot"><span class="t">上午</span><span>确认 MySQL 8 与 JDK 21/Maven 就绪，导 <code>ry_20261117.sql</code> + <code>quartz.sql</code> 到库 <code>ruoyi</code>，改 <code>application-druid.yml</code> 的数据库密码，DBeaver 查 <code>sys_user</code> 确认导库成功（详见 <code>Day1-操作卡.html</code> 上午段）。</span></div>
+<div class="slot"><span class="t">下午</span><span>启动练手系统，确认本机 <code>localhost</code> 可访问；注册/登录、点一遍主要菜单，截图留存。</span></div>
+<div class="slot"><span class="t">晚上</span><span>装 Postman、禅道（或建一张缺陷跟踪 Excel 模板）；建一个工作目录，写 <code>README.md</code> 标注「自建环境 / 模拟数据 / 学习项目」。</span></div>
+<div class="acc"><b>验收</b> 系统能登录、数据库能连且能查到模拟数据、缺陷记录模板就位。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 2</span><span class="dtitle">测试基础概念与流程</span><span class="dtime">12/30 周三</span></div>
+<div class="dgoal">目标：把面试必问的基础概念讲得清、不混淆。</div>
+<div class="slot"><span class="t">上午</span><span>软件测试定义、目的、原则；测试生命周期（需求评审→测试计划→用例设计→执行→缺陷→回归→报告）。</span></div>
+<div class="slot"><span class="t">下午</span><span>黑盒 / 白盒、功能 / 接口 / 性能的区别；缺陷生命周期与严重级别（致命/严重/一般/建议）、优先级。</span></div>
+<div class="slot"><span class="t">晚上</span><span>用练手系统的「登录」功能，口头走一遍从需求到报告的完整流程，录音频自述 2 分钟。</span></div>
+<div class="acc"><b>验收</b> 不看资料能复述测试流程 + 缺陷生命周期 + 黑盒白盒区别，各 30 秒。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 3</span><span class="dtitle">用例设计①：等价类 + 边界值</span><span class="dtime">12/31 周四</span></div>
+<div class="dgoal">目标：掌握两种最常用方法，能针对真实输入框写出规范用例。</div>
+<div class="slot"><span class="t">上午</span><span>等价类划分（有效/无效）、边界值分析（上点/离点/内点）原理 + 示例。</span></div>
+<div class="slot"><span class="t">下午</span><span>对练手系统「登录」的账号、密码框设计用例：空、超长、特殊字符、正确/错误密码等，写满 15+ 条。</span></div>
+<div class="slot"><span class="t">晚上</span><span>补「新增用户」表单的等价类/边界值用例，学习用例的 8 个标准字段（编号/模块/标题/前置/步骤/预期/实际/结果）。</span></div>
+<div class="acc"><b>验收</b> 登录 + 新增用户共 25+ 条规范用例，字段齐全、预期结果可判定。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 4</span><span class="dtitle">用例设计②：判定表 + 场景法</span><span class="dtime">1/1 周五 · 元旦弹性</span></div>
+<div class="dgoal">目标：能覆盖多条件组合与业务流程类测试点。</div>
+<div class="slot"><span class="t">上午</span><span>判定表（条件桩/动作桩/规则）、场景法（基本流/备选流/异常流）原理 + 示例；元旦可只做上午、下午顺延。</span></div>
+<div class="slot"><span class="t">下午</span><span>用判定表梳理「登录 + 验证码/锁定」多条件组合；用场景法梳理「新增→修改→删除用户」主流程与异常分支。</span></div>
+<div class="slot"><span class="t">晚上</span><span>把两天用例汇总成一个《测试用例集》文档，按模块分类编号。</span></div>
+<div class="acc"><b>验收</b> 用例集达 40+ 条，覆盖登录、用户管理、菜单等 3 个以上模块，四种方法都有体现。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 5</span><span class="dtitle">执行用例 + 记结果</span><span class="dtime">1/2 周六</span></div>
+<div class="dgoal">目标：把「写出来的用例」真正跑一遍，逐条填实际结果与通过/失败。</div>
+<div class="slot"><span class="t">上午</span><span>按用例集逐条执行登录与用户模块，记录实际结果；通过标 Pass，不符预期的标 Fail。</span></div>
+<div class="slot"><span class="t">下午</span><span>对 Fail 的用例核对：是系统真有缺陷，还是用例/预期写错？如实区分，各截图留证。</span></div>
+<div class="slot"><span class="t">晚上</span><span>整理执行进度表（模块 / 用例数 / 通过 / 失败 / 阻塞），练「用例执行率、通过率」怎么算。</span></div>
+<div class="acc"><b>验收</b> 40+ 条用例全部有实际结果，至少识别并截图 6–8 个可提报的缺陷。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 6</span><span class="dtitle">缺陷管理 + 禅道实操</span><span class="dtime">1/3 周日</span></div>
+<div class="dgoal">目标：会写一份开发看得懂、能复现的缺陷单。</div>
+<div class="slot"><span class="t">上午</span><span>缺陷单标准字段（标题/所属模块/严重级别/优先级/前置条件/复现步骤/预期/实际/附件），好标题与坏标题对比。</span></div>
+<div class="slot"><span class="t">下午</span><span>在禅道（或缺陷表）提交 DAY 5 的 6–8 个缺陷，每个都写清复现步骤并附截图。</span></div>
+<div class="slot"><span class="t">晚上</span><span>走一遍缺陷状态流转：新建→指派→修复→回归→关闭 / 拒绝，理解「 rejected 怎么沟通」。</span></div>
+<div class="acc"><b>验收</b> 6–8 条缺陷单字段完整、步骤可复现、附件齐全，能说清状态流转。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 7</span><span class="dtitle">MySQL 数据核对与造数</span><span class="dtime">1/4 周一</span></div>
+<div class="dgoal">目标：会用 SQL 验证「界面结果对不对」，这是初级测试的高频考察点。</div>
+<div class="slot"><span class="t">上午</span><span>复习 SELECT / WHERE / ORDER BY / LIMIT、聚合函数（COUNT/SUM）、GROUP BY；在练手库上实操。</span></div>
+<div class="slot"><span class="t">下午</span><span>多表 JOIN 基础；用 SQL 核对界面数据（如新增用户后查库确认落库、删除后确认记录消失/状态变化）。</span></div>
+<div class="slot"><span class="t">晚上</span><span>造 3 类核对场景：数据新增校验、批量统计校验、异常数据（空值/重复）校验，各写 1 条 SQL 与预期。</span></div>
+<div class="acc"><b>验收</b> 能独立写出 5+ 条核对 SQL，并用「界面值 vs 数据库值」说清一次核对过程。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 8</span><span class="dtitle">接口测试①：HTTP 与 Postman 基础</span><span class="dtime">1/5 周二</span></div>
+<div class="dgoal">目标：看懂接口、会发请求、会判断返回对不对。</div>
+<div class="slot"><span class="t">上午</span><span>HTTP 请求方法（GET/POST/PUT/DELETE）、状态码（200/400/401/404/500）、请求头/请求体、JSON 结构。</span></div>
+<div class="slot"><span class="t">下午</span><span>Postman 发第一个请求：登录接口拿到 token；用 token 调一个需鉴权的接口；学会看 Response 与控制台。</span></div>
+<div class="slot"><span class="t">晚上</span><span>建环境变量（base_url / token），把 3–5 个常用接口存进 Collection。</span></div>
+<div class="acc"><b>验收</b> 能独立调通登录 + 2 个业务接口，说清状态码与返回字段含义。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 9</span><span class="dtitle">接口测试②：用例与断言</span><span class="dtime">1/6 周三</span></div>
+<div class="dgoal">目标：把功能测试的方法迁移到接口上，覆盖正常与异常入参。</div>
+<div class="slot"><span class="t">上午</span><span>接口用例维度：必填缺失、参数类型/长度错误、越权/未登录、异常状态码；Postman 写 Tests 断言（状态码、字段值）。</span></div>
+<div class="slot"><span class="t">下午</span><span>对登录/新增用户接口各写 6–8 条接口用例并执行，异常入参记录实际返回。</span></div>
+<div class="slot"><span class="t">晚上</span><span>把接口用例并入《测试用例集》，把接口侧发现的异常补进缺陷单。</span></div>
+<div class="acc"><b>验收</b> 12+ 条接口用例可执行、有断言，接口缺陷同步入禅道/缺陷表。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 10</span><span class="dtitle">回归测试 + 缺陷闭环</span><span class="dtime">1/7 周四</span></div>
+<div class="dgoal">目标：走完「修复→回归→关闭」的闭环，理解真实测试节奏。</div>
+<div class="slot"><span class="t">上午</span><span>对已提交缺陷做「模拟修复」（自己改配置/数据或标记已修复），逐条回归验证，记录回归结果。</span></div>
+<div class="slot"><span class="t">下午</span><span>近回归缺陷时同步跑一遍关联主流程用例，练「回归范围怎么定」的判断。</span></div>
+<div class="slot"><span class="t">晚上</span><span>更新缺陷状态到「已关闭 / 仍存在」，统计缺陷数、按严重级别分布、修复率。</span></div>
+<div class="acc"><b>验收</b> 缺陷状态闭环、有回归记录，能说清「回归测试是什么、范围怎么定」。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 11</span><span class="dtitle">测试报告撰写</span><span class="dtime">1/8 周五</span></div>
+<div class="dgoal">目标：产出一份结构完整、数据自洽的测试报告。</div>
+<div class="slot"><span class="t">上午</span><span>测试报告结构：概述/范围/环境/执行情况（用例数、通过率）/缺陷统计/结论与建议/附件。</span></div>
+<div class="slot"><span class="t">下午</span><span>用前 10 天的真实执行数据填报告，核对所有数字与用例集、缺陷表一致（不虚报通过率）。</span></div>
+<div class="slot"><span class="t">晚上</span><span>写「测试结论」：是否达到上线/交付建议、遗留风险是什么，练结论有依据不乱下判断。</span></div>
+<div class="acc"><b>验收</b> 一份《测试报告》成文，数据可回溯到用例集与缺陷单，数字前后一致。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 12</span><span class="dtitle">作品交付包整理 + 标注</span><span class="dtime">1/9 周六</span></div>
+<div class="dgoal">目标：把散落文件整理成「面试能直接打开讲」的三件套。</div>
+<div class="slot"><span class="t">上午</span><span>统一命名与目录：<code>01-测试用例集</code> / <code>02-缺陷报告</code> / <code>03-测试报告</code>，导出 PDF 或在线文档链接。</span></div>
+<div class="slot"><span class="t">下午</span><span>每份文件头加「自建环境 · 模拟数据 · 学习项目，非公司真实项目」声明；写总 <code>README.md</code> 说明背景、环境、我负责什么。</span></div>
+<div class="slot"><span class="t">晚上</span><span>自查：随机抽一条用例/缺陷，能在 10 秒内找到并讲清怎么来的。</span></div>
+<div class="acc"><b>验收</b> 三件套齐备、标注规范、可在 1 分钟内打开任一文件并讲解。</div>
+<div class="deliver"><b>阶段产出</b> 《软件测试练习交付包》三件套 —— 这是这半个月最硬的成果，面试用来证明「真动手做过」。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 13</span><span class="dtitle">简历素材对齐（不投递）</span><span class="dtime">1/10 周日</span></div>
+<div class="dgoal">目标：把作品转成简历上「经得起追问」的一行，但今天不投、也不改坏现有真实锚点。</div>
+<div class="slot"><span class="t">上午</span><span>起草「个人练习项目」条目：项目名 + 自建环境/模拟数据标注 + 我做了什么（写用例/提缺陷/SQL核对/接口测试）+ 可演示产出。</span></div>
+<div class="slot"><span class="t">下午</span><span>技能栏从「在学补强中」按真实掌握度微调分层：能演示的上调、没练过的仍标在学；只写练过的工具（禅道/Postman/MySQL）。</span></div>
+<div class="slot"><span class="t">晚上</span><span>逐句自检：这条项目被追问「打开给我看 / 这个缺陷怎么发现的」，能否答得实？答不出就降级措辞。</span></div>
+<div class="acc"><b>验收</b> 一段可放进简历的「个人练习项目」文字 + 更新后的技能分层清单，零虚构。</div>
+<div class="ref">注：这一步只准备素材；等你确认后再决定是否重出一版「软件测试」专用简历。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 14</span><span class="dtitle">测试岗面试口径准备</span><span class="dtime">1/11 周一</span></div>
+<div class="dgoal">目标：专业题用「真实水平答法」接住，空窗与稳定性沿用已定口径。</div>
+<div class="slot"><span class="t">上午</span><span>复用 <code>interview-gap-scripts-pivot.html</code> 练 Q1–Q8：自我介绍、毕业后去向、空窗、为何转测试、悟空被辞退怎么说。</span></div>
+<div class="slot"><span class="t">下午</span><span>练下方「测试岗高频 8 题」的真实水平答法 + 不会题框架 B，每题录音自答 30–60 秒。</span></div>
+<div class="slot"><span class="t">晚上</span><span>练收尾反问 + 薪资口径（郑州功能测试入门按 5–8K 谈，别被标称 7–10K 的自动化要求带高预期）；把「可迁移能力：悟空 8 个月记录问题场景、按流程闭环」讲顺。</span></div>
+<div class="acc"><b>验收</b> 空窗口径 + 测试专业题任抽一题，30–60 秒答完、不触红线、不硬编项目。</div>
+</div>
+
+<div class="day">
+<div class="dh"><span class="dnum">DAY 15</span><span class="dtitle">全流程模拟 + 一页上场包定稿</span><span class="dtime">1/12 周二</span></div>
+<div class="dgoal">目标：把 15 天收成一份「随时能开投」的定稿，但仍不投。</div>
+<div class="slot"><span class="t">上午</span><span>按「自我介绍 → 空窗 → 练习项目讲解（打开交付包）→ 专业题 → 反问」完整模拟 1 场 20 分钟，录音复盘。</span></div>
+<div class="slot"><span class="t">下午</span><span>对照下方「15 天验收总表」逐项打勾，补未完成的薄弱项（如通过率算错、某概念答不顺）。</span></div>
+<div class="slot"><span class="t">晚上</span><span>落一页《上场准备包》：口径要点 + 作品路径 + 薪资/到岗/反问；定下年后何时启动投递。</span></div>
+<div class="acc"><b>验收</b> 15 天验收表全勾、模拟面试不中断、一页上场包落纸。</div>
+<div class="deliver"><b>最终产出</b> 测试交付包三件套 + 简历练习项目素材 + 一页上场准备包；投递开关仍在你手里。</div>
+</div>
+
+<h2>四、测试岗高频 8 题 · 真实水平答法</h2>
+<p>原则：<b>会什么说什么，没做过的不装</b>。所有项目经验以「自建练习 / 学习项目」作答，绝不包装成公司真实测试经历；遇到没练过的（如自动化、性能），用「不会题框架 B」接住。</p>
+<div class="formula">
+<span class="step">框架 B</span> 如实说明当前水平（没上过真实项目 / 没做过自动化）→ 讲清理解与思路 → 给出具体补强路径（正在练什么、入职后怎么上手）。<b>绝不硬编经历或工具。</b>
+</div>
+
+<div class="card">
+<h4>Q1 · 讲一下软件测试流程？</h4>
+<div class="say"><b>可答</b>「需求评审 → 写测试计划/用例 → 执行用例 → 提缺陷并跟踪 → 回归验证 → 出测试报告。我在自建练习系统里按这个流程完整走过一轮，用例集、缺陷单和报告都能打开给你看。」</div>
+</div>
+<div class="card">
+<h4>Q2 · 黑盒测试和白盒测试有什么区别？</h4>
+<div class="say"><b>可答</b>「黑盒不看代码、从功能与输入输出验证，等价类、边界值、场景法都属黑盒；白盒看代码逻辑、覆盖分支和路径。我目前主要做黑盒功能测试，白盒只到概念层面，没写过单元测试代码。」</div>
+</div>
+<div class="card">
+<h4>Q3 · 等价类、边界值怎么设计？举个例子？</h4>
+<div class="say"><b>可答</b>「比如登录密码要求 6–20 位：有效等价类取 6–20 位，无效类取小于 6、大于 20、空；边界值取 5/6、20/21 这些上点和离点。我在练习系统的登录和新增用户表单上就是这么设计用例的，能翻给你看。」</div>
+</div>
+<div class="card">
+<h4>Q4 · 缺陷严重级别怎么定？复现步骤怎么写？</h4>
+<div class="say"><b>可答</b>「按影响分致命（系统崩/数据错）、严重（主流程不通）、一般（次要功能异常）、建议（体验优化）。复现步骤写清前置条件、操作序列、预期与实际，附截图，让开发照着能复现。我在禅道提过 X 条练习缺陷，格式都是这样。」<span class="note">（X 用交付包里的真实条数填，不虚报）</span></div>
+</div>
+<div class="card">
+<h4>Q5 · 开发说「这不是 bug」怎么办？</h4>
+<div class="say"><b>可答</b>「先对照需求文档核对预期是否正确，再补充复现步骤和截图跟他对齐；如果确实是我理解偏了就修正用例，如果符合需求就请他说明依据，必要时拉产品确认。核心是用证据说话，不吵。」</div>
+</div>
+<div class="card">
+<h4>Q6 · 用过哪些测试工具？</h4>
+<div class="say"><b>可答</b>「禅道管用例和缺陷、Postman 做接口测试、Navicat/MySQL 做数据核对，都是在这套自建练习系统里实际用的。自动化框架（Selenium 等）还没系统学，计划是先把功能测试基本功打牢，入职后按项目需要再补。」</div>
+</div>
+<div class="card">
+<h4>Q7 · 你会用 SQL 验证测试结果吗？</h4>
+<div class="say"><b>可答</b>「会基础的：<code>SELECT/WHERE/JOIN/COUNT</code>。比如界面新增一条用户后，我用 SQL 查库确认记录已落库、字段值一致；删除后确认状态或记录变化。练习里做过新增、统计、异常数据三类核对。」</div>
+</div>
+<div class="card">
+<h4>Q8 · 你之前做的是客服，跟测试有什么关系？</h4>
+<div class="say"><b>可答</b>「悟空 8 个月企业微信一线，主要受理用户咨询与异常反馈——要把问题场景、触发条件、报错信息准确记录并按流程跟进到闭环。这套『准确描述问题、复现路径清晰、按流程跟踪』的习惯，正好对上测试里提缺陷、写用例、做回归的要求；我也确实更适应这种贴近问题、讲证据的工作。」</div>
+</div>
+
+<h2>五、三条红线（全程不破）</h2>
+<div class="rule crit"><b>1 · 不虚构经历：</b>不把练习项目写成公司真实测试项目，不写没做过的工具/平台/证书/数字，不带回已撤的「两年 Java / 中赞数据标注 / 悟空量化数字」。所有产出如实标注「自建环境 / 模拟数据 / 学习项目」。</div>
+<div class="rule crit"><b>2 · 这 15 天不投递、不约面：</b>是你自己定的节奏，专心把底座补扎实；投递开关留到计划结束后由你决定，避免「边投边补」两头都没做好。</div>
+<div class="rule crit"><b>3 · 以动手跑通计完成：</b>看完视频不算、收藏资料不算；每项能否「打开演示 / 当场讲清怎么来的」是唯一验收标准。数字前后一致，通过率、缺陷数都从交付包里如实取。</div>
+
+<h2>六、15 天验收总表</h2>
+<table>
+<tr><th>#</th><th>验收项</th><th>判定</th></tr>
+<tr><td class="num">1</td><td>练手系统可登录、数据库可连、模拟数据可查</td><td>能当场打开</td></tr>
+<tr><td class="num">2</td><td>测试流程 / 缺陷生命周期 / 黑盒白盒 各 30 秒复述</td><td>脱稿不混</td></tr>
+<tr><td class="num">3</td><td>《测试用例集》40+ 条，四种方法都有、字段齐全</td><td>文件可打开</td></tr>
+<tr><td class="num">4</td><td>禅道/缺陷表 6–8 条缺陷，步骤可复现、带截图</td><td>能指一条讲清</td></tr>
+<tr><td class="num">5</td><td>5+ 条核对 SQL，能演示「界面值 vs 库值」</td><td>当场跑通</td></tr>
+<tr><td class="num">6</td><td>Postman 12+ 条接口用例、有断言、调通鉴权</td><td>当场发一次</td></tr>
+<tr><td class="num">7</td><td>回归闭环记录 + 一份数据自洽的《测试报告》</td><td>数字对得上</td></tr>
+<tr><td class="num">8</td><td>三件套统一标注「自建/模拟/学习项目」+ README</td><td>标注齐全</td></tr>
+<tr><td class="num">9</td><td>简历「个人练习项目」素材 1 段 + 技能分层清单</td><td>零虚构</td></tr>
+<tr><td class="num">10</td><td>空窗口径 + 测试 8 题 + 一页上场包定稿</td><td>模拟 20 分钟不断</td></tr>
+</table>
+
+<div class="foot">配套资产：<code>interview-gap-scripts-pivot.html</code>（空窗/稳定性口径）、<code>空窗期口径卡-新方向-速查.txt</code>、<code>合成三份简历-核对稿.txt</code>（真实锚点核对）。本计划仅含真实经历与自建练习，不含任何虚构、隐私或情绪化内容；练手环境、用例与缺陷条数按实际完成情况如实填写。</div>
+</div>
+</body>
+</html>

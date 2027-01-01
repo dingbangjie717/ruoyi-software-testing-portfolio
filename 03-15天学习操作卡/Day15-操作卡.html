@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15 操作卡 · 一页上场包定稿 + 年后投递决策</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.redline{background:rgba(232,139,139,.07);border:1px solid rgba(232,139,139,.32);border-left:3px solid var(--red);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.redline b{color:var(--red)}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Day 15 · 操作卡（一页上场包定稿 + 年后投递决策）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试半个月计划 · 2027-01-07 · 点击勾选，进度自动保存在本机</div>
+<div class="lead">
+<div class="k">今天的唯一目标</div>
+<div class="v">把 15 天收成<b>一页《上场准备包》</b>，定下年后何时启动投递——<b>投递开关仍在你手里</b></div>
+<div class="d">验收：15 天验收表全勾、一页上场包落纸。对应原 15 天计划 Day15 晚上与最终产出。</div>
+</div>
+<div class="prog"><div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div></div>
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 落一页《上场准备包》</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">面试前只看这一页，30 秒把口径、作品路径、薪资/到岗/反问全部过一遍。</div>
+<h3>一页上场准备包（可抄到纸上 / 存手机备忘录）</h3>
+<pre>【身份锚点】丁帮杰 · 河南工业大学计算机本科 2019.09–2023.06 · 郑州
+【经历】悟空出行企微客服 2025.07–2026.03（8 个月）｜毕业过渡自学 Java｜之后空窗转测试
+【定位】郑州 · 初级功能测试（含接口/数据核对）｜薪资 5–8K｜到岗据实
+【可迁移能力】客服一线：准确记录问题场景/触发条件/报错、按流程跟进闭环 → 对上提缺陷/写用例/回归
+【作品路径（自建环境·模拟数据·学习项目）】
+  01 测试计划 / 02 冒烟计划+20 用例 / 03 测试用例集（功能 61 + 接口 14）
+  04 缺陷跟踪表 / 05 测试报告
+【关键数字】功能 61 条 100% 执行、通过率 98.4%（60/61）；真缺陷 1（BUG-001 待回归）+ 误报核查 2
+【高频口径】流程7阶段｜黑盒白盒分界=看不看代码｜等价类/边界值举例｜
+  逻辑删除 del_flag='2' 非缺陷｜HTTP 200≠业务成功、看 code=0｜框架 B 接不会题
+【空窗】如实说状态调整+补齐测试作品，不编经历、不夸大
+【反问】岗位侧重/用例工具管理/新人带教/最需补的能力（选 2–3）
+【红线】不虚构、不把练习说成公司项目、不带回两年 Java/中赞、不硬编工具</pre>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>一页《上场准备包》成文，含锚点/作品/数字/口径/红线</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>打印或存手机，面试前可 30 秒扫一遍</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 年后投递决策 + 收官</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">计划是「半个月不投、先学习准备」，现在学习闭环完成，投不投、何时投由你定。</div>
+<h3>决策要点（不替你拍板）</h3>
+<pre>· 当前状态：15 天学习准备已闭环，交付包 5 件 + 简历素材 + 一页上场包齐备；
+· 建议节奏：年后（如正月十五后）按「郑州初级功能测试 / 软件测试」定向投递，
+  优先真实功能测试岗，避开要求自动化/多年经验的 JD；
+· 投递前再确认两件事：① 简历是否要重出一版「软件测试」专用（Day11 仅备素材）
+  ② 14 条接口用例是否已在 Postman 实跑填完实际结果（补齐更完整）；
+· 旧虚构简历已停投，所有沟通一律用真实口径。</pre>
+         <div class="okbar">至此，从「环境跑起来」到「一页上场包」，15 天主线完整闭环。投递开关始终在你手里，不投也完全 OK——作品和口径已经备好，随时能开投。</div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>定下年后大致投递节奏与岗位筛选标准</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>明确投递前待确认项（简历专用版 / 接口用例实跑）</span></label></li>
+</ul>
+</div>
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">Day 15 收工自检（全勾进下一天）</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">15 天验收表全勾、模拟面试已复盘</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">一页《上场准备包》落纸（含锚点/作品/数字/口径/红线）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">年后投递节奏已定，投递开关仍在自己手里</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">全程未投简历、未约面（符合半个月纯准备要求）</span></label></li>
+</ul>
+</div>
+<div class="foot">本卡为 15 天计划收官（对应 <code>software-testing-15day-plan.html</code> Day15）。交付包 5 件 + 简历素材 + 一页上场包全部就绪；真实锚点与红线见 USER.md 与工作日志。后续是否重出软件测试专用简历、何时投递，均由你决定。</div>
+</div>
+<script>
+(function(){
+  var KEY='day15_checklist_go_bag_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body></html>

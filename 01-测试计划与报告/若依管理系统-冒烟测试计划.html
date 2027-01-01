@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>若依管理系统 · 冒烟测试计划（v1.0）</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px;padding:0 18px 80px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:26px;font-weight:600;margin-bottom:8px}
+h2{font-size:19px;font-weight:600;margin:38px 0 14px;padding-left:12px;border-left:3px solid var(--blue);scroll-margin-top:64px}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 8px;color:var(--blue)}
+p{margin-bottom:10px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.cover{background:linear-gradient(135deg,#242b35,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:22px 26px;margin:20px 0 18px}
+.cover .tag{display:inline-block;font-size:12px;color:var(--teal);background:rgba(93,202,165,.12);border:1px solid rgba(93,202,165,.3);border-radius:6px;padding:2px 10px;margin-bottom:10px;letter-spacing:.5px}
+.cover .desc{color:var(--muted);font-size:14px;margin-top:8px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px}
+.meta div{color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+.toc{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:6px}
+.toc .inner{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px}
+.toc a{color:var(--muted);text-decoration:none;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.toc a:hover{color:var(--text);background:var(--card2)}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.2px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:11px 15px;margin:12px 0;font-size:13.3px;color:var(--muted)}
+.note b{color:var(--blue)}
+.warn{background:rgba(239,180,95,.07);border:1px solid rgba(239,180,95,.28);border-left:3px solid var(--amber);border-radius:8px;padding:11px 15px;margin:12px 0;font-size:13.3px;color:var(--muted)}
+.warn b{color:var(--amber)}
+.ok{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:11px 15px;margin:12px 0;font-size:13.3px;color:var(--muted)}
+.ok b{color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.6px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;font-size:12.8px;color:#cfd6e0;line-height:1.6}
+.p0{color:var(--red);font-weight:600}
+.p1{color:var(--amber);font-weight:600}
+.p2{color:var(--blue);font-weight:600}
+.t{color:var(--teal);font-weight:600}
+.mut{color:var(--muted)}
+ul,ol{margin:6px 0 12px 22px}
+li{margin-bottom:5px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media print{
+  body{background:#fff;color:#111}
+  .toc{display:none}
+  .cover,.card,th,.note,.warn,.ok{background:#f6f7f9}
+  th,td{border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>若依后台管理系统 · 冒烟测试计划</h1>
+<div class="sub">软件测试学习项目 · 冒烟阶段（全面测试的准入关卡）· 丁帮杰 · 郑州 · 2026-12-30</div>
+
+<div class="cover">
+<div class="tag">自建环境 · 模拟数据 · 学习项目</div>
+<div style="font-size:16px;font-weight:600">不分离版 RuoYi v4.8.4 —— 冒烟测试计划（Smoke Test · v1.0）</div>
+<div class="desc">在正式展开《若依管理系统 · 测试计划 v1.0》的全面用例之前，先用一轮<b>快速、浅层、只覆盖核心主流程</b>的冒烟测试，确认系统「能启动、能登录、主干可用」，作为是否进入深入测试的准入判据。本计划是总测试计划的第 0 阶段子计划。</div>
+<div class="meta">
+<div>文档版本：<b>v1.0</b></div>
+<div>编写日期：<b>2026-12-30</b></div>
+<div>编写人：<b>丁帮杰</b></div>
+<div>被测系统：<b>若依 RuoYi v4.8.4（不分离版）</b></div>
+<div>用例规模：<b>20 条（TC-SMOKE-001~020）</b></div>
+<div>预计耗时：<b>20–30 分钟 / 一轮</b></div>
+</div>
+</div>
+
+<div class="toc"><div class="inner">
+<a href="#s1">1 什么是冒烟测试</a><a href="#s2">2 与全面测试的区别</a><a href="#s3">3 准入与判定标准</a>
+<a href="#s4">4 冒烟范围</a><a href="#s5">5 执行流程与停机规则</a><a href="#s6">6 环境与数据约定</a>
+<a href="#s7">7 失败处置</a><a href="#s8">8 交付与衔接</a><a href="#sA">附录 用例速览</a>
+</div></div>
+
+<!-- 1 -->
+<h2 id="s1">1. 什么是冒烟测试</h2>
+<div class="card">
+<p><b>冒烟测试（Smoke Testing，又称构建验证测试 BVT）</b>是在环境部署完成或拿到一个新版本后，对系统<b>最核心、最常用的主流程</b>做的一轮快速验证，目的是回答一个问题：<span class="t">「这套系统到底能不能测？」</span></p>
+<p>名字来源于硬件/软件行业：通电后如果「冒烟」说明根本不能用，直接打回；没冒烟才值得继续深入检查。放到本项目，就是先确认服务起得来、admin 登得进、增删改查和权限主干通不通，通了才投入时间跑完备的 40+ 条用例。</p>
+<h3>1.1 本轮目标</h3>
+<ul>
+<li>用最短时间验证若依 v4.8.4 自建环境的<b>可用性</b>与<b>核心主流程闭环</b>。</li>
+<li>作为《若依管理系统 · 测试计划 v1.0》的<span class="p0">准入关卡</span>：冒烟不通过 → 不进入全面测试。</li>
+<li>产出可复用的 20 条主干用例（后续在全面测试里会被更细的等价类/边界值用例覆盖深化）。</li>
+</ul>
+<div class="warn"><b>声明：</b>被测系统为<b>本地自建若依开源项目</b>，全部账号与业务数据均为模拟测试数据（统一 <code>test_</code> 前缀），非任何公司真实系统或生产环境；结论仅针对该自建实例。</div>
+</div>
+
+<!-- 2 -->
+<h2 id="s2">2. 冒烟测试 vs 全面功能测试</h2>
+<div class="card">
+<table>
+<tr><th>维度</th><th>冒烟测试（本计划）</th><th>全面功能测试（总计划 v1.0）</th></tr>
+<tr><td>目的</td><td>快速判定系统是否「可测」、能否进入下一阶段</td><td>系统验证全部功能、发现缺陷、产出完整交付包</td></tr>
+<tr><td>范围</td><td>仅 <span class="p0">P0 核心主流程</span>（登录 + 用户/角色主干 + 权限闭环）</td><td>P0~P3 全模块（登录/系统管理/监控/工具）</td></tr>
+<tr><td>用例深度</td><td>只走<b>正向 Happy Path</b> + 最少反向确认，不测边界/等价类/异常组合</td><td>等价类、边界值、判定表、场景法、错误推测全覆盖</td></tr>
+<tr><td>用例数量</td><td><b>20 条</b></td><td>40+ 条</td></tr>
+<tr><td>执行时长</td><td>20–30 分钟</td><td>数天（对齐 15 天计划 Day 3–10）</td></tr>
+<tr><td>失败处理</td><td><b>立即停止、打回</b>，不继续往下跑</td><td>提缺陷单、跟踪修复、回归</td></tr>
+<tr><td>发生时机</td><td>环境刚就绪 / 每次重新部署后，<b>先跑</b></td><td>冒烟通过后才启动</td></tr>
+</table>
+<div class="note"><b>一句话区分：</b>冒烟是「点一下主干看通不通」，全面测试是「每个字段、每种输入、每条规则挨个验」。冒烟<i>不替代</i>全面测试，全面测试<i>必须等</i>冒烟通过。</div>
+</div>
+
+<!-- 3 -->
+<h2 id="s3">3. 准入与判定标准</h2>
+<div class="card">
+<h3>3.1 冒烟准入（满足才可开始）</h3>
+<ul>
+<li>① <code>RuoYiApplication</code> 单进程已启动，<code>http://localhost</code> 可打开（80 被占则 8080）；</li>
+<li>② MySQL 8 的 <code>ruoyi</code> 库已导入 <code>ry_*.sql</code> + <code>quartz.sql</code>，<code>sys_user</code> 有 <code>admin</code> 记录；</li>
+<li>③ <code>admin / admin123</code> 可登录，验证码正常显示；</li>
+<li>④ 数据库工具（DBeaver / 命令行）可连库，用于落库核对；</li>
+<li>⑤ 本计划与《冒烟测试用例集》已就绪。</li>
+</ul>
+<h3>3.2 通过 / 打回判据（关键）</h3>
+<table>
+<tr><th>结论</th><th>判定条件</th><th>后续动作</th></tr>
+<tr><td class="t">通过（Pass）</td><td><b>20 条全部 Pass</b>，核心主流程完整走通、无阻断级问题</td><td>放行，进入总计划 v1.0 的全面用例设计与执行</td></tr>
+<tr><td class="p0">打回（Stop / Fail）</td><td><b>任意一条核心主流程 Fail</b>（登录不通、列表打不开、新增/编辑/删除失败、授权不生效、越权可见、服务报错）</td><td><b>立即停止后续用例</b>，记录当前失败用例与环境现象，修复/重建环境后<b>重跑整轮冒烟</b></td></tr>
+<tr><td class="p1">阻塞（Block）</td><td>环境问题（服务宕机、数据库连不上、admin 被锁定）导致无法继续</td><td>先恢复环境，再从断点继续；阻塞项标 <code>Block</code> 记原因</td></tr>
+</table>
+<div class="warn"><b>冒烟的核心纪律是「快进快出」：</b>不为了凑数深挖边界，也不在冒烟阶段纠结文案细节；一旦发现主干不通，直接打回，避免把时间浪费在连登录都进不去的系统上做细用例。</div>
+</div>
+
+<!-- 4 -->
+<h2 id="s4">4. 冒烟范围（6 组 · 20 条）</h2>
+<div class="card">
+<p>只选各模块的<b>主干正向流程</b>，串成一条「登录 → 用户增改删 → 角色授权 → 权限收敛 → 主干菜单可达 → 落库核对」的闭环。每条对应总计划 v1.0 第 5 节的真实模块与权限点。</p>
+<table>
+<tr><th>组</th><th>范围</th><th>用例编号</th><th>条数</th><th>对应总计划</th></tr>
+<tr><td>A</td><td>服务启动与登录认证主流程</td><td>TC-SMOKE-001 ~ 005</td><td>5</td><td>5.1</td></tr>
+<tr><td>B</td><td>用户管理增 / 改 / 查 / 删主干</td><td>TC-SMOKE-006 ~ 010</td><td>5</td><td>5.2 用户管理</td></tr>
+<tr><td>C</td><td>角色管理 + 菜单授权主干</td><td>TC-SMOKE-011 ~ 013</td><td>3</td><td>5.2 角色管理</td></tr>
+<tr><td>D</td><td>权限收敛端到端闭环（冒烟含金量点）</td><td>TC-SMOKE-014 ~ 015</td><td>2</td><td>5.2 权限收敛</td></tr>
+<tr><td>E</td><td>其他主干菜单可达性（菜单/部门/日志）</td><td>TC-SMOKE-016 ~ 018</td><td>3</td><td>5.2 / 5.3</td></tr>
+<tr><td>F</td><td>数据库落库核对 + 个人中心闭环</td><td>TC-SMOKE-019 ~ 020</td><td>2</td><td>数据核对</td></tr>
+</table>
+<h3>4.1 明确不在冒烟范围</h3>
+<ul>
+<li>等价类 / 边界值（账号 2–20、密码 5–20、邮箱格式等）——留给全面测试；</li>
+<li>密码错 5 次锁定、导入导出、分页排序、验证码过期等异常与次要场景；</li>
+<li>部门/岗位/字典/参数/公告/监控/工具的深层功能，本轮<b>只验页面能打开无报错</b>。</li>
+</ul>
+<div class="ok"><b>为什么 D 组要进冒烟：</b>权限是若依这类后台框架最核心的主干。若「授权 → 收敛 → 越权拦截」这一段不通，等于权限体系整体不可用，属于必须第一时间发现的阻断问题，值得放进冒烟闭环。</div>
+</div>
+
+<!-- 5 -->
+<h2 id="s5">5. 执行流程与停机规则</h2>
+<div class="card">
+<pre>① 环境自检（准入 5 项）  ── 不满足则不开始
+        ↓
+② 按 TC-SMOKE-001 → 020 顺序执行，逐条填「实际结果」「执行结果」
+        ↓
+③ 任一核心主流程 Fail ──→ 【立即停机】记录失败用例 + 现象 + 截图 → 打回修复 → 回到 ① 重跑整轮
+        ↓ 全部通过
+④ 冒烟通过 → 出具结论 → 放行进入总计划 v1.0 全面测试</pre>
+<ul>
+<li><b>顺序执行</b>：TC-008 新增的用户是 TC-009/010/019 的前置，TC-012/013 的角色是 TC-014/015 的前置，不要跳序。</li>
+<li><b>数据隔离</b>：冒烟造数统一 <code>test_smoke01</code>、<code>test_smoke02</code>、<code>test_role01</code>；一轮跑完按需清理，避免污染全面测试。</li>
+<li><b>预期有据</b>：预期结果全部依据总计划 v1.0 附录 A 的真实文案/源码，不凭感觉；详见用例集「预期结果」列。</li>
+</ul>
+</div>
+
+<!-- 6 -->
+<h2 id="s6">6. 环境与数据约定</h2>
+<div class="card">
+<table>
+<tr><th>项</th><th>值 / 约定</th></tr>
+<tr><td>被测服务</td><td><code>http://localhost</code>（<code>server.port: 80</code>，被占改 <code>8080</code>），单进程 <code>RuoYiApplication</code></td></tr>
+<tr><td>管理员</td><td><code>admin / admin123</code>；验证码开启 <code>captchaEnabled: true</code></td></tr>
+<tr><td>数据库</td><td>MySQL 8，库 <code>ruoyi</code>，utf8mb4；DBeaver / mysql 命令行核对</td></tr>
+<tr><td>关键技术事实</td><td>不分离版 v4.8.4，Thymeleaf + Ehcache，<b>无需 Redis / Node</b>；Shiro + <code>@RequiresPermissions</code></td></tr>
+<tr><td>模拟数据</td><td><code>test_smoke01</code>（用户）、<code>test_smoke02</code>（授权用户）、<code>test_role01</code>（角色），手机号 <code>13800000001/0002</code>、邮箱 <code>test_smoke01@example.com</code> 等</td></tr>
+</table>
+<h3>6.1 冒烟用到的真实提示文案（依据 messages.properties）</h3>
+<table>
+<tr><th>场景</th><th>预期原文</th></tr>
+<tr><td>登录成功 / 退出成功</td><td><code>登录成功</code> / <code>退出成功</code></td></tr>
+<tr><td>账号或密码错误</td><td><code>用户不存在/密码错误</code></td></tr>
+<tr><td>新增 / 修改 / 删除成功</td><td><code>新增成功</code> / <code>修改成功</code> / <code>删除成功</code></td></tr>
+<tr><td>删除策略</td><td><code>sys_user</code>、<code>sys_role</code> 逻辑删除 <code>del_flag='2'</code>（记录保留、页面不显示，属设计预期非缺陷）</td></tr>
+</table>
+</div>
+
+<!-- 7 -->
+<h2 id="s7">7. 失败处置</h2>
+<div class="card">
+<ul>
+<li><b>停机</b>：命中 3.2 打回条件时，停止执行后续用例，在用例集 I 列标 <code>Fail</code>（环境问题标 <code>Block</code>），H 列客观记录实际现象。</li>
+<li><b>截图</b>：<code>Win+Shift+S</code> 带地址栏与完整页面，命名 <code>SMOKE-xxx_模块_简述.png</code>；数据库核对类附 <code>select</code> 语句与返回行。</li>
+<li><b>判缺陷前先核对设计</b>：删除后库里仍有记录且 <code>del_flag='2'</code> 是逻辑删除预期，<b>不算缺陷</b>；真缺陷只来自稳定可复现的「预期 ≠ 实际」，字段沿用总计划 7.1 的 15 列缺陷单。</li>
+<li><b>修复后重跑</b>：环境/版本修复后，从 TC-SMOKE-001 重跑整轮，确保冒烟结论基于一次完整通过。</li>
+</ul>
+</div>
+
+<!-- 8 -->
+<h2 id="s8">8. 交付与衔接</h2>
+<div class="card">
+<table>
+<tr><th>交付物</th><th>说明</th><th>状态</th></tr>
+<tr><td>《冒烟测试计划》（本文档）</td><td>冒烟定位、准入/通过/打回判据、范围、流程</td><td class="t">本版交付</td></tr>
+<tr><td>《冒烟测试用例集》Excel</td><td>TC-SMOKE-001~020 共 20 条，10 字段、预期可判定</td><td class="t">本版交付</td></tr>
+<tr><td>《若依管理系统 · 测试计划 v1.0》</td><td>冒烟通过后的全面测试纲领</td><td>已产出</td></tr>
+<tr><td>《测试用例集》/《缺陷跟踪表》/《测试报告》</td><td>全面测试阶段产出</td><td>冒烟通过后启动</td></tr>
+</table>
+<div class="note"><b>编号与衔接：</b>冒烟用例独立使用 <code>TC-SMOKE-xxx</code>，与总计划 <code>TC-模块-xxx</code> 不冲突；冒烟通过即作为全面测试的准入结论写入后续《测试报告》的「测试阶段与准入」部分。</div>
+</div>
+
+<!-- 附录 -->
+<h2 id="sA">附录 · 冒烟用例速览（20 条）</h2>
+<div class="card">
+<table>
+<tr><th>编号</th><th>模块</th><th>用例标题</th><th>预期结果（摘要）</th></tr>
+<tr><td>TC-SMOKE-001</td><td>登录认证</td><td>打开登录页，控件与验证码加载</td><td>登录页正常显示，用户名/密码/验证码及图片加载，无报错</td></tr>
+<tr><td>TC-SMOKE-002</td><td>登录认证</td><td>admin 正确登录</td><td>提示「登录成功」，跳首页，右上角显示 admin</td></tr>
+<tr><td>TC-SMOKE-003</td><td>登录认证</td><td>错误密码登录拦截</td><td>提示「用户不存在/密码错误」，停留登录页</td></tr>
+<tr><td>TC-SMOKE-004</td><td>登录认证</td><td>退出登录</td><td>提示「退出成功」，回登录页，直输内页 URL 被踢回</td></tr>
+<tr><td>TC-SMOKE-005</td><td>登录认证</td><td>重新登录建立会话</td><td>再以 admin/admin123 登录成功，进入首页</td></tr>
+<tr><td>TC-SMOKE-006</td><td>用户管理</td><td>用户列表加载</td><td>列表加载出数据（含 admin），无报错，分页正常</td></tr>
+<tr><td>TC-SMOKE-007</td><td>用户管理</td><td>按登录名条件查询</td><td>查询 admin 只返回 admin 一行</td></tr>
+<tr><td>TC-SMOKE-008</td><td>用户管理</td><td>新增用户 test_smoke01</td><td>提示「新增成功」，列表可查到 test_smoke01</td></tr>
+<tr><td>TC-SMOKE-009</td><td>用户管理</td><td>编辑用户 test_smoke01</td><td>提示「修改成功」，列表回显更新后的字段</td></tr>
+<tr><td>TC-SMOKE-010</td><td>用户管理</td><td>删除用户（逻辑删除）</td><td>提示「删除成功」，列表不再显示；库中 del_flag='2'</td></tr>
+<tr><td>TC-SMOKE-011</td><td>角色管理</td><td>角色列表加载</td><td>列表加载出角色（含 admin），无报错</td></tr>
+<tr><td>TC-SMOKE-012</td><td>角色管理</td><td>新增角色 test_role01</td><td>提示「新增成功」，列表可查到该角色</td></tr>
+<tr><td>TC-SMOKE-013</td><td>角色管理</td><td>给 test_role01 分配菜单权限</td><td>仅勾选部分菜单保存，提示「保存成功」</td></tr>
+<tr><td>TC-SMOKE-014</td><td>权限收敛</td><td>授权用户菜单收敛</td><td>test_smoke02 登录后左侧仅显示被授权菜单</td></tr>
+<tr><td>TC-SMOKE-015</td><td>权限收敛</td><td>越权直输未授权 URL 拦截</td><td>直输未授权内页 URL 被拦，不显示数据</td></tr>
+<tr><td>TC-SMOKE-016</td><td>菜单管理</td><td>菜单管理列表加载</td><td>菜单树正常展开，无报错</td></tr>
+<tr><td>TC-SMOKE-017</td><td>部门管理</td><td>部门管理列表加载</td><td>部门树正常展开，无报错</td></tr>
+<tr><td>TC-SMOKE-018</td><td>系统监控</td><td>操作/登录日志页可打开</td><td>日志列表正常加载，无报错</td></tr>
+<tr><td>TC-SMOKE-019</td><td>数据核对</td><td>新增用户落库核对</td><td>sys_user 存在 test_smoke01，字段与界面一致</td></tr>
+<tr><td>TC-SMOKE-020</td><td>个人中心</td><td>个人中心修改资料闭环</td><td>提示「修改成功」，退出重登后昵称回显更新</td></tr>
+</table>
+<div class="warn"><b>执行顺序提醒：</b>TC-SMOKE-014/015 需先建 <code>test_smoke02</code> 并绑定 <code>test_role01</code>（在 TC-013 之后、执行 D 组前造数）；完整前置与步骤见《冒烟测试用例集》Excel。</div>
+</div>
+
+<div class="foot">若依管理系统冒烟测试计划 v1.0 · 自建环境 / 模拟数据 / 学习项目 · 事实依据核对自本地 RuoYi v4.8.4 源码 · 配套：测试计划 v1.0、冒烟测试用例集、测试用例集、缺陷跟踪表、测试报告。</div>
+
+</div>
+</body>
+</html>

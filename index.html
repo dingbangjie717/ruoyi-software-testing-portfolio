@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丁帮杰 · 软件测试作品集 | 若依管理系统</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;font-size:12px;color:var(--teal);background:rgba(93,202,165,.12);border:1px solid rgba(93,202,165,.3);border-radius:6px;padding:3px 11px;letter-spacing:.5px;margin-bottom:14px}
+h1{font-size:32px;font-weight:650;letter-spacing:.3px;margin-bottom:10px}
+h1 span{color:var(--blue)}
+.lead{color:var(--muted);font-size:15.5px;max-width:760px}
+.disclaim{margin-top:18px;background:rgba(239,180,95,.07);border:1px solid rgba(239,180,95,.28);border-left:3px solid var(--amber);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.disclaim b{color:var(--amber)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:30px 0 10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.kpi .n{font-size:30px;font-weight:700;color:var(--teal);line-height:1.1}
+.kpi .n.blue{color:var(--blue)} .kpi .n.amber{color:var(--amber)} .kpi .n.purple{color:var(--purple)}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:7px}
+h2{font-size:20px;font-weight:600;margin:44px 0 16px;padding-left:12px;border-left:3px solid var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.tag{font-size:11px;color:var(--blue);background:rgba(122,165,224,.12);border:1px solid rgba(122,165,224,.3);border-radius:5px;padding:2px 8px}
+.arrow{color:var(--muted);font-size:16px}
+.tile-title{font-size:16px;font-weight:600;margin-bottom:5px}
+.tile-desc{font-size:13px;color:var(--muted)}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.day{display:inline-flex;align-items:center;justify-content:center;width:52px;height:40px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600}
+.day:hover{border-color:var(--teal);color:var(--teal)}
+.note{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:13.5px;color:var(--muted)}
+.note b{color:var(--text)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.5px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;overflow-x:auto;font-size:12.8px;color:#cfd6e0;line-height:1.6}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.foot b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">软件测试 · 功能测试作品集</div>
+    <h1>若依后台管理系统 <span>测试交付包</span></h1>
+    <p class="lead">以不分离版 RuoYi v4.8.4 为被测对象，完整走过计划 → 用例 → 执行 → 缺陷定性 → 接口 → 报告的测试全流程。所有数字可逐条回溯，欢迎点开任一交付物查看细节。</p>
+    <div class="disclaim"><b>真实声明：</b>自建学习环境 · 模拟数据 · 个人练习项目，非公司真实商业项目；不含虚构经历与未核实指标。</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">61</div><div class="l">功能测试用例（P0 23 / P1 29 / P2 9）</div></div>
+    <div class="kpi"><div class="n blue">20</div><div class="l">冒烟测试用例</div></div>
+    <div class="kpi"><div class="n purple">14</div><div class="l">接口测试用例（含断言）</div></div>
+    <div class="kpi"><div class="n amber">98.4%</div><div class="l">执行通过率（60 Pass / 1 Fail）</div></div>
+    <div class="kpi"><div class="n">30</div><div class="l">15 天操作卡（HTML + txt）</div></div>
+  </div>
+
+  <h2>交付物索引</h2>
+  <div class="grid">
+    <a class="tile" href="01-%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A/%E8%8B%A5%E4%BE%9D%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92.html" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">HTML</span><span class="arrow">↗</span></div>
+      <div class="tile-title">测试计划 v1.0</div>
+      <div class="tile-desc">范围、19 个 Controller、P0–P3 优先级、准出标准与编号规范</div>
+    </a>
+<a class="tile" href="01-%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A/%E8%8B%A5%E4%BE%9D%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-%E5%86%92%E7%83%9F%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92.html" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">HTML</span><span class="arrow">↗</span></div>
+      <div class="tile-title">冒烟测试计划</div>
+      <div class="tile-desc">提测准入范围与主流程验证策略</div>
+    </a>
+<a class="tile" href="02-%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BC%BA%E9%99%B7%E8%B7%9F%E8%B8%AA/%E8%8B%A5%E4%BE%9D%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-%E5%86%92%E7%83%9F%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B%E9%9B%86.xlsx" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">XLSX</span><span class="arrow">↗</span></div>
+      <div class="tile-title">冒烟用例集（20）</div>
+      <div class="tile-desc">TC-SMOKE-001~020，主流程准入用例</div>
+    </a>
+<a class="tile" href="02-%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BC%BA%E9%99%B7%E8%B7%9F%E8%B8%AA/%E8%8B%A5%E4%BE%9D%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B%E9%9B%86.xlsx" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">XLSX</span><span class="arrow">↗</span></div>
+      <div class="tile-title">测试用例集（61+14）</div>
+      <div class="tile-desc">61 条功能用例含实测结果与缺陷编号；附表覆盖统计、设计方法、14 条接口用例</div>
+    </a>
+<a class="tile" href="02-%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BC%BA%E9%99%B7%E8%B7%9F%E8%B8%AA/%E8%8B%A5%E4%BE%9D%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-%E7%BC%BA%E9%99%B7%E8%B7%9F%E8%B8%AA%E8%A1%A8.xlsx" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">XLSX</span><span class="arrow">↗</span></div>
+      <div class="tile-title">缺陷跟踪表</div>
+      <div class="tile-desc">15 字段 + 3 条实测核查（1 真缺陷 / 2 非缺陷排误报）+ 填写规范</div>
+    </a>
+<a class="tile" href="01-%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A/%E8%8B%A5%E4%BE%9D%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.html" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">HTML</span><span class="arrow">↗</span></div>
+      <div class="tile-title">测试报告</div>
+      <div class="tile-desc">60 Pass / 1 Fail、98.4%、有条件通过，准出逐条对照计划</div>
+    </a>
+<a class="tile" href="01-%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A/software-testing-15day-plan.html" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">HTML</span><span class="arrow">↗</span></div>
+      <div class="tile-title">15 天学习计划</div>
+      <div class="tile-desc">郑州初级软件测试 15 天学习准备路线与学/不学边界</div>
+    </a>
+<a class="tile" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day1-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tag">30 份</span><span class="arrow">↗</span></div>
+      <div class="tile-title">Day1–Day15 操作卡</div>
+      <div class="tile-desc">30 份 HTML/txt：环境、基础、黑盒四法、接口、回归、面试口径</div>
+    </a>
+  </div>
+
+  <h2>15 天学习操作卡</h2>
+  <div class="days"><a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day1-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D01</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day2-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D02</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day3-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D03</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day4-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D04</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day5-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D05</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day6-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D06</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day7-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D07</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day8-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D08</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day9-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D09</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day10-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D10</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day11-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D11</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day12-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D12</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day13-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D13</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day14-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D14</a>
+<a class="day" href="03-15%E5%A4%A9%E5%AD%A6%E4%B9%A0%E6%93%8D%E4%BD%9C%E5%8D%A1/Day15-%E6%93%8D%E4%BD%9C%E5%8D%A1.html" target="_blank">D15</a></div>
+  <p class="note" style="margin-top:14px">每天一份可勾选、自动保存的 HTML 操作卡 + 一份纯文本速查；覆盖环境搭建、测试基础、黑盒四法、HTTP/Postman、接口断言、MySQL 数据核对、回归闭环、报告整理、简历素材与面试口径。</p>
+
+  <h2>缺陷定性与排误报</h2>
+  <div class="note">
+    初始 3 条 Fail 逐条对照后端校验源码核查，<b>1 条真缺陷 + 2 条用例预期写错</b>：
+    <ul style="margin:8px 0 0 18px">
+      <li><b>BUG-001 / TC-DICT-001</b>：新增字典类型落库后前端弹出 NPE，属服务端异常未捕获（真缺陷，待修复回归）。</li>
+      <li><b>BUG-002 / TC-USER-010</b>：<code>specialSign</code> 正则仅禁 <code>&lt; &gt; " ' \ |</code>，<code>@/#/!</code> 合法，用例预期写错 → 修正复判 Pass。</li>
+      <li><b>BUG-003 / TC-NOTICE-002</b>：仅公告标题必填、内容可空，用例预期写错 → 修正复判 Pass。</li>
+    </ul>
+  </div>
+
+  <h2>环境复现</h2>
+  <div class="note">
+    被测系统为 <b>RuoYi v4.8.4 不分离版</b>（Thymeleaf 内嵌前端 + Ehcache），<b>无需 Redis / Node / ruoyi-ui</b>。
+<pre>CREATE DATABASE ruoyi DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+-- 导入 sql/ry_20261117.sql、sql/quartz.sql
+-- application-druid.yml 的 master.password 改为本机 MySQL root 密码
+-- 运行 RuoYiApplication（端口 80，占用可改 8080）→ http://localhost  admin/admin123</pre>
+  </div>
+
+  <div class="foot">
+    <b>丁帮杰</b> ｜ 河南工业大学 · 计算机科学与技术本科 ｜ 悟空出行企微客服 8 个月 ｜ 现居郑州 · 求职初级软件测试（5–8K）<br>
+    邮箱：<code>dingbangjie717@163.com</code> ｜ 本作品集用于求职能力展示，所有交付物均标注自建/模拟/学习属性。
+  </div>
+</div>
+</body>
+</html>
