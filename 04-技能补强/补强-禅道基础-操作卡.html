@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>补强卡 · 禅道基础（用例/执行/缺陷闭环）</title>
+<style>
+:root{--bg:#17181b;--card:#212329;--card2:#262930;--line:#35383f;--text:#e6e6e9;--muted:#9ba0a8;--blue:#7aa5e0;--teal:#5dcaa5;--amber:#efb45f;--purple:#a89aec;--red:#e88b8b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.72;font-size:15px;padding:0 18px 70px}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+h3{font-size:15px;font-weight:600;margin:16px 0 8px}
+p{margin-bottom:10px}
+.lead{background:linear-gradient(135deg,#242a33,#212329);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:18px 0 16px}
+.lead .k{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.5px}
+.lead .v{font-size:15.5px;font-weight:600;margin:4px 0 4px}
+.lead .d{color:var(--muted);font-size:13.5px}
+.prog{position:sticky;top:0;z-index:10;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:4px}
+.prog .row{display:flex;align-items:center;gap:12px;font-size:13.5px}
+.prog .cnt{color:var(--teal);font-weight:600;white-space:nowrap}
+.prog .bar{flex:1;height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .25s}
+.prog .rst{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:3px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.prog .rst:hover{color:var(--text);border-color:var(--blue)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.phase .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.phase .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;letter-spacing:.5px}
+.badge.am{background:rgba(122,165,224,.16);color:var(--blue)}
+.badge.pm{background:rgba(239,180,95,.16);color:var(--amber)}
+.badge.ev{background:rgba(168,154,236,.16);color:var(--purple)}
+.badge.fin{background:rgba(93,202,165,.16);color:var(--teal)}
+.phase .ptitle{font-size:16px;font-weight:600}
+.phase .ptime{color:var(--muted);font-size:12.5px;margin-left:auto}
+.phase .pgoal{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.chk{list-style:none;margin:0}
+.chk li{margin-bottom:2px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s}
+.chk-item:hover{background:var(--card2)}
+.chk-item input{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid var(--line);border-radius:5px;background:var(--card2);cursor:pointer;margin-top:3px;position:relative}
+.chk-item input:checked{background:var(--teal);border-color:var(--teal)}
+.chk-item input:checked::after{content:"✓";position:absolute;left:3px;top:-1px;color:#14161a;font-size:14px;font-weight:700}
+.chk-item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.no{display:inline-block;font-size:11.5px;color:var(--blue);background:rgba(122,165,224,.13);border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;min-width:30px;text-align:center}
+.acc{background:rgba(93,202,165,.07);border:1px solid rgba(93,202,165,.3);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13.5px}
+.acc b{color:var(--teal)}
+.tip{background:rgba(239,180,95,.06);border:1px solid rgba(239,180,95,.25);border-radius:8px;padding:9px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.tip b{color:var(--amber)}
+.note{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--blue)}
+.okbar{background:rgba(93,202,165,.08);border:1px solid rgba(93,202,165,.35);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:13px;color:var(--teal)}
+code{background:var(--card2);padding:1px 6px;border-radius:4px;font-size:12.8px;color:var(--amber)}
+pre{background:#14161a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 10px;overflow-x:auto;font-size:13px;color:#cfd6e0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:600;white-space:nowrap}
+td b{color:var(--text)}
+.term{color:var(--blue);font-weight:600}
+.hi{color:var(--teal);font-weight:600}
+.warn{color:var(--red);font-weight:600}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>补强卡 · 禅道基础（用例 / 执行 / 缺陷闭环）</h1>
+<div class="sub">丁帮杰 · 郑州 · 软件测试技能补强 · 2027-01-01 · 点击勾选，进度自动保存在本机</div>
+
+<div class="lead">
+<div class="k">这份补强解决什么</div>
+<div class="v">把已有的 <b>61 条功能用例 + BUG-001</b> 搬进禅道，走通「建用例 → 建测试单执行 → 提 Bug → 回归关闭」的完整链路</div>
+<div class="d">禅道是国内中小公司软件测试岗最常用的开源管理工具，JD 高频要求「会用禅道/缺陷管理工具管理用例与缺陷」。本卡配合作品集，练的是工具流程与字段映射，不新增虚构经历。</div>
+</div>
+
+<div class="prog">
+<div class="row">
+<span class="cnt" id="cnt">已完成 0 / 0 项</span>
+<div class="bar"><i id="bar"></i></div>
+<button class="rst" id="rst" type="button">重置勾选</button>
+</div>
+</div>
+
+<!-- 上午 -->
+<div class="phase">
+<div class="ph"><span class="badge am">上午</span><span class="ptitle">第一步 · 禅道是什么 + 核心概念与角色流程</span><span class="ptime">约 1.5 小时</span></div>
+<div class="pgoal">先建立「产品—项目—执行」三级结构与角色分工的心智图，否则一进系统就容易把用例挂在错的地方。</div>
+
+<h3>1. 为什么测试岗要会禅道</h3>
+<p>禅道（ZenTao）是国产开源项目管理软件，<span class="term">集需求、任务、用例、缺陷、测试执行于一体</span>，<b>开源版免费</b>，郑州/二三线中小软件公司用得尤其多。面试不问「你会不会点按钮」，而是问「<b>用例和缺陷你怎么管理、一次完整测试流程在工具里怎么走</b>」——用禅道能把这些讲实。</p>
+
+<h3>2. 三级结构（务必分清，最常错）</h3>
+<table>
+<tr><th>层级</th><th>归属谁</th><th>装什么</th><th>测试关心什么</th></tr>
+<tr><td><b>产品 Product</b></td><td>产品经理</td><td>需求、<span class="hi">用例库</span>、<span class="hi">Bug 库</span></td><td class="hi">用例和 Bug 都是「挂在产品下」的</td></tr>
+<tr><td><b>项目 Project</b></td><td>项目经理</td><td>多个产品/需求，排迭代</td><td>关联产品，决定测哪个版本</td></tr>
+<tr><td><b>执行 Execution</b></td><td>项目下</td><td>任务、<span class="term">测试单</span>（旧版叫迭代/Sprint）</td><td>测试单在这里执行用例</td></tr>
+</table>
+<div class="tip"><b>一句话记住：</b>「用例、Bug 挂在<b>产品</b>下，测试单挂在<b>执行</b>下」——新手 80% 的卡壳都是没先建产品就想建用例。</div>
+
+<h3>3. 角色与完整流程（背这条链）</h3>
+<pre>产品经理：提需求（Story）→ 项目经理：拆任务、建执行、定版本
+研发：领任务开发 → 提测（通知测试）
+测试：① 按需求写用例（挂产品）
+      ② 建测试单、关联用例、逐条执行（通过/失败/阻塞）
+      ③ 失败且确认为缺陷 → 提 Bug（挂产品+模块）→ 指派研发
+研发：修复 Bug → 标记「已解决」
+测试：回归验证 → 通过则「关闭」，未过则「重新打开/激活」
+项目经理：看报表（用例执行率、Bug 遗留数）决定是否能发布</pre>
+
+<h3>4. 安装与访问（本机练习，真实可复现）</h3>
+<div class="note">到禅道官网下载 <b>Windows 一键安装包</b>（自带 Apache/MySQL/PHP，免单独配环境）→ 一路下一步 → 浏览器打开提示的地址（默认 <code>http://127.0.0.1:80</code> 或安装时指定端口）→ 默认管理员 <code>admin / 123456</code>（首次登录强制改密）。<br>
+<b>真实声明：</b>这是本地学习练习环境，面试如实讲「自建禅道练习走通流程」，<b>不要写成「在公司用禅道管理过 XX 条用例」</b>。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.1</span>能说清「用例与 Bug 挂产品下、测试单挂执行下」及三级结构区别</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.2</span>脱稿复述「需求→用例→测试单执行→提 Bug→修复→回归关闭」全链路</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">1.3</span>本机装好禅道开源版并以 admin 登录，建好练习产品「若依管理系统」</span></label></li>
+</ul>
+</div>
+
+<!-- 下午 -->
+<div class="phase">
+<div class="ph"><span class="badge pm">下午</span><span class="ptitle">第二步 · 把作品集搬进禅道：用例 / 执行 / 提单</span><span class="ptime">约 2 小时</span></div>
+<div class="pgoal">不重新编内容，直接把《测试用例集》和 BUG-001 迁进禅道，练「字段映射 + 工具操作」，交付物与禅道一一对应。</div>
+
+<h3>A. 字段映射表（作品集 Excel ↔ 禅道，面试最加分）</h3>
+<table>
+<tr><th>作品集字段</th><th>禅道对应</th><th>映射要点</th></tr>
+<tr><td>用例编号 <code>TC-LOGIN-001</code></td><td>用例编号（自动生成）</td><td>禅道自动生成数字 ID；可在「关键词/备注」保留原编号便于追溯</td></tr>
+<tr><td>所属模块</td><td>所属模块</td><td>先在产品下建「登录/用户管理/角色管理…」模块树</td></tr>
+<tr><td>用例标题 / 前置条件 / 步骤 / 预期</td><td>同名用例字段</td><td>可整块粘贴；预期仍按源码写可判定结果，不写「正常」</td></tr>
+<tr><td>优先级 P0 / P1 / P2</td><td>优先级 1 / 2 / 3</td><td>禅道是数字 1 最高（1/2/3/4），与作品集 P0–P3 换算</td></tr>
+<tr><td>执行结果 Pass / Fail</td><td>测试单里每条用例的「结果」</td><td class="hi">结果记在「测试单」而非用例本身，可多次执行留痕</td></tr>
+<tr><td>关联缺陷编号 <code>BUG-001</code></td><td>关联 Bug（执行失败时可一键「转 Bug」）</td><td>禅道支持失败用例直接生成 Bug 并自动回填关联</td></tr>
+</table>
+
+<h3>B. 操作四步（按顺序，别跳）</h3>
+<pre>① 建结构：产品「若依管理系统」→ 建模块（登录/用户管理/角色管理/字典管理…）
+           → 建项目并关联该产品 → 项目下建执行（如「v4.8.4 测试轮次」）
+② 建用例：测试 → 用例 → 选产品「若依管理系统」→ 建用例
+           （批量录入可用「导入」下载 Excel 模板，按列填好再导入，效率最高）
+③ 执行：  测试 → 测试单 → 建测试单（选执行+产品）→ 关联用例
+           → 逐条点「通过 / 失败 / 阻塞」，失败那条关联 Bug
+④ 提 Bug：测试 → Bug → 提 Bug（选产品+模块）→ 填严重程度/优先级/步骤/预期/实际
+           → 上传崩溃截图 → 指派给研发（练习时指派给自己体验流转）</pre>
+
+<h3>C. BUG-001 标准提单示例（照着填，真实对应字典 NPE）</h3>
+<table>
+<tr><th>禅道字段</th><th>填写内容</th></tr>
+<tr><td>所属产品 / 模块</td><td>若依管理系统 / 字典管理</td></tr>
+<tr><td>Bug 标题</td><td>新增字典类型保存成功后前端弹出空指针异常</td></tr>
+<tr><td>严重程度 / 优先级</td><td>严重 / 2（对应作品集 P1）</td></tr>
+<tr><td>重现步骤</td><td>1. 用 admin/admin123 登录 → 2. 系统管理→字典管理→新增类型 → 3. 填写合法字典名称与类型编码并提交</td></tr>
+<tr><td>预期结果</td><td>保存成功，列表新增该行，无前端异常（依据 <code>SysDictTypeController.addSave</code> 返回 <code>code=0</code>）</td></tr>
+<tr><td>实际结果</td><td>数据已落库，但页面弹出 NPE 异常提示（对应 <code>TC-DICT-001</code>）</td></tr>
+<tr><td>附件</td><td>Win+Shift+S 截取异常弹窗 + 浏览器 F12 Console 报错</td></tr>
+</table>
+<div class="tip"><b>严重程度 vs 优先级（延续 Day2）：</b>严重度看「技术上坏得多狠」（致命/严重/一般/建议），优先级看「业务上多急先修谁」（1/2/3/4）。BUG-001 是核心配置页异常、有替代路径，故「严重 / 2」，不夸大为「致命 / 1」。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.1</span>建好产品+模块+项目+执行，并说清 3 处字段映射（优先级、执行结果、关联 Bug）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.2</span>用「导入模板」或手工录入 ≥10 条真实用例（含登录/用户模块）</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.3</span>建测试单关联用例，执行并至少标 1 条通过、1 条失败</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">2.4</span>按上表把 BUG-001 完整提单一次，附截图并指派，体验「激活→已解决→关闭」</span></label></li>
+</ul>
+</div>
+
+<!-- 晚上 -->
+<div class="phase">
+<div class="ph"><span class="badge ev">晚上</span><span class="ptitle">第三步 · 缺陷流转、报表与面试口径</span><span class="ptime">约 1 小时</span></div>
+<div class="pgoal">把工具操作和 Day2 的缺陷生命周期对齐，能脱稿讲一次「禅道里的完整测试」。</div>
+
+<h3>1. 禅道 Bug 状态流转（对齐缺陷生命周期）</h3>
+<pre>激活(Active) ──研发修复──► 已解决(Resolved) ──测试回归通过──► 已关闭(Closed)
+    │                                                    ▲
+    ├──非缺陷/重复/无法复现──► 已拒绝(Rejected) ───────────┘
+    └──回归仍未通过──► 重新打开(Reopened / 激活)
+    另：延期(Postponed) —— 本版本不修，排到后续版本</pre>
+<div class="note"><b>与作品集口径一致：</b>BUG-002 / BUG-003 经源码核对属「用例预期写错」，在禅道里走的是 <b>已拒绝(非缺陷)→关闭</b>，并附源码依据——与《缺陷跟踪表》的「非缺陷排误报」完全对应。</div>
+
+<h3>2. 报表能看到什么（项目经理视角，面试加分）</h3>
+<p>禅道「测试 → 报告 / 报表」可看：<b>用例执行率</b>（已执行/总用例）、<b>通过率</b>（通过/已执行）、<b>Bug 分布</b>（按严重程度/模块/状态）、<b>遗留 Bug 数</b>。这些就是你作品集《覆盖统计》和《测试报告》里 60 Pass / 1 Fail、98.4% 的工具化呈现。</p>
+
+<div class="acc"><b>面试一句话（30 秒）：</b>「我在本地用禅道开源版把若依的用例和缺陷走通了一遍：先建产品和模块，导入用例挂产品下，再建测试单关联用例逐条执行，失败的用『转 Bug』生成缺陷单、填严重程度和重现步骤附截图指派研发，研发修复后我回归验证，通过就关闭、没过就重新打开；我作品集里的 60 Pass/1 Fail 和 1 真缺陷+2 非缺陷，就是按这个流程对齐的。」</div>
+
+<div class="tip"><b>三个易踩坑：</b>① 没建<b>产品</b>就建不了用例/Bug；② 用例的「通过/失败」记在<b>测试单</b>里，不是在用例库改用例本身；③ 开源版够练流程，但复杂自定义工作流/高级报表是商业版功能，面试别把开源版说成全覆盖。</div>
+
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.1</span>说清禅道 Bug 状态流转，并解释 BUG-002/003 对应「已拒绝→关闭」</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.2</span>在禅道报表里查看一次用例执行率与通过率，与作品集 98.4% 口径对照</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt"><span class="no">3.3</span>脱稿 30 秒讲「禅道里一次完整测试流程」（已录音）</span></label></li>
+</ul>
+</div>
+
+<!-- 收工自检 -->
+<div class="phase">
+<div class="ph"><span class="badge fin">收工</span><span class="ptitle">本卡收工自检</span></div>
+<ul class="chk">
+<li><label class="chk-item"><input type="checkbox"><span class="txt">能分清产品/项目/执行三级，知道用例与 Bug 挂产品、测试单挂执行</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">已把 ≥10 条真实用例 + BUG-001 在禅道走通「导入→执行→提单→状态流转」</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">能把作品集 Excel 字段与禅道字段一一对应，并脱稿讲完整流程</span></label></li>
+<li><label class="chk-item"><input type="checkbox"><span class="txt">面试口径如实标注「本地练习环境」，无虚构公司项目</span></label></li>
+</ul>
+</div>
+
+<div class="foot">本卡为技能补强，配合作品集使用：<code>若依管理系统-测试用例集.xlsx</code>（61 功能+14 接口）、<code>若依管理系统-缺陷跟踪表.xlsx</code>（BUG-001/002/003）、<code>若依管理系统-测试报告.html</code>；状态流转口径对齐 <code>Day2-操作卡.html</code>。禅道为国产开源工具，本机一键包即可练习，所有数据均为自建学习环境。</div>
+</div>
+
+<script>
+(function(){
+  var KEY='zentao_basics_v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar'), rst=document.getElementById('rst');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b,i){
+      var id='c'+i;
+      if(state[id]){b.checked=true;b.parentNode.classList.add('done');done++;}
+      else{b.checked=false;b.parentNode.classList.remove('done');}
+    });
+    cnt.textContent='已完成 '+done+' / '+boxes.length+' 项';
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('change',function(){
+      state['c'+i]=b.checked;
+      b.parentNode.classList.toggle('done',b.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      refresh();
+    });
+  });
+  rst.addEventListener('click',function(){
+    state={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
