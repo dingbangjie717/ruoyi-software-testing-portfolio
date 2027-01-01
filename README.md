@@ -2,6 +2,7 @@
 
 > 初级软件测试 / 功能测试求职作品集 ｜ 作者：丁帮杰 ｜ 现居郑州 ｜ 2026-12 ~ 2027-01
 >
+> 在线浏览：https://dingbangjie717.github.io/ruoyi-software-testing-portfolio/
 > GitHub 仓库：https://github.com/dingbangjie717/ruoyi-software-testing-portfolio
 
 **真实声明：本项目为自建学习环境、模拟数据与个人练习产出，非任何公司的真实商业项目；
