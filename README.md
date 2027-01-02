@@ -1,14 +1,9 @@
 # 若依后台管理系统 · 软件测试作品集
 
-> 初级软件测试 / 功能测试求职作品集 ｜ 作者：丁帮杰 ｜ 现居郑州 ｜ 2026-12 ~ 2027-01
 >
 > 在线浏览：https://dingbangjie717.github.io/ruoyi-software-testing-portfolio/
 > GitHub 仓库：https://github.com/dingbangjie717/ruoyi-software-testing-portfolio
 
-**真实声明：本项目为自建学习环境、模拟数据与个人练习产出，非任何公司的真实商业项目；
-所有用例预期均对照被测系统实际源码与页面行为核定，数字可逐条回溯，不含虚构经历与未核实指标。**
-
----
 
 ## 一、一句话概览
 
@@ -76,13 +71,5 @@ CREATE DATABASE ruoyi DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 #    验证码校验可在本地临时关闭以便复现接口用例；测试数据按 test_ 前缀清理
 ```
 
-## 六、关于我
-
-- **丁帮杰** ｜ 计算机科学与技术本科（河南工业大学，2019.09–2023.06）
-- 悟空出行 · 企业微信客服（2025.07–2026.03，8 个月）：一线咨询受理、问题场景与报错记录、按流程跟进闭环 —— 迁移到测试即「准确复现、规范记录、按流程闭环」。
-- 毕业过渡期自学 Java / MySQL 基础 CRUD；现系统补强软件测试流程与黑盒用例设计，以自建练习积累可演示成果。
-- 求职方向：**郑州 · 初级软件测试 / 功能测试**，期望 5–8K；邮箱 `dingbangjie717@163.com`。
-
----
 
 *所有 HTML / 操作卡均可在浏览器直接打开；xlsx 可用 Excel / WPS / LibreOffice 打开。*
